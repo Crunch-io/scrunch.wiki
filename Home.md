@@ -15,15 +15,18 @@ username = raw_input("Enter email: ")
 password = getpass("Enter password for %s: " % username)
 
 site = connect(username, password, site_url='%s/api/' % HOST)
-
+```
+```
 # Create a dataset for usage
 dataset = create_dataset("Recodes example", NEWS_DATASET)
 print("Dataset %s created" % dataset.id)
-
+```
+```
 # Add data rows
 total = dataset.stream_rows(NEWS_DATASET_ROWS)
 dataset.push_rows(total)
-
+```
+```
 # Recode a new single response variable
 agerange = dataset.recode([
     {'id': 1, 'name': 'Underage', 'rules': 'age < 18'},
@@ -46,18 +49,18 @@ origintype = dataset.recode([
 ], alias='origintype', name="News source by type", multiple=True)
 
 print("Variable %s created" % origintype.alias)
-
+```
+```
 # Add an exclusion filter
 dataset.exclude('agerange == 1')  # Remove underage
-
-# MAYBE: Create a new numeric expression based on arbitrary rules
-
+```
+```
 # Copy a variable
 origintype_copy = dataset.copy_variable(origintype, name='Copy of origintype',
     alias='origintype_copy')
 print("Variable %s created" % origintype_copy.alias)
-
-
+```
+```
 # Combine responses from origintype_copy, 4 is in the wrong place
 onlinenewssource = dataset.combine(origintype_copy, [
     {"id": 1, "name": 'online', 'combined_ids': [1, 4]},
@@ -84,7 +87,8 @@ over35.edit_combination([
     {"id": 2, "name": 'Over 35', 'combined_ids': [4, 5], 'missing': False}
 ])
 print('Fixed combination: %s' % over35.alias)
-
+```
+```
 # Make a copy of a combined MR
 all_ages = dataset.copy_variable(over35, name='All ages', alias='allages')
 # Edit its responses to be all together on the same variable.
@@ -92,7 +96,8 @@ all_ages.edit_combination([
     {"id": 1, "name": 'all', 'combined_ids': [1, 2, 3, 4, 5]},
 ])
 print("Edited combined variable: %s" % all_ages.alias)
-
+```
+```
 # Export some rows
 dataset.download("recodes.csv")
 
