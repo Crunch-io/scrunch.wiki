@@ -10,6 +10,13 @@ Today, datasets can have hundreds or even thousands of variables. In the big dat
 * Users interact with English-readable descriptions (e.g., "Brand awareness") instead of the traditional identifiers used in programing (e.g. q7_aware_grid). In particular, variable names can contain spaces and punctuation and should be capitalized in a civilized manner. 
 * Crunch will support different views of variables. This is not currently implemented, but a major focus in 2017 will be to organize variables in a graph to support different analytic tasks (e.g., compare all brands on the same metric or compare various metrics for a single brand or do a time series analysis).
 
+##Crunch Support for Orderings
+
+The current Crunch interface will be revised to facilitate better support for hierarchical orderings for users and programmers. 
+
+1. Variable and Group names will be limited to 40 characters and may not contain the pipe (|) character, which will be reserved for indicating orderings.
+1. Each variable will have a fully qualified path name, e.g. "|Wave 1|Demographics|Family income (2015)". 
+
 
 Every Crunch Dataset has a **Hierarchical Order** structure which determines
 how variables are ordered and grouped in the left-hand side navigation pane
