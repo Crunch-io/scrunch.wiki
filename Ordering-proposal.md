@@ -1,6 +1,16 @@
 Introduction
 ============
 
+##Crunch Philosophy##
+
+Today, datasets can have hundreds or even thousands of variables. In the big data future, there may be millions of variables in a big dataset. Legacy tools assumed that a dataset contained only a few variables, which could be displayed in a linear order. Crunch introduces a number of innovations:
+
+* Metadata can be searched using a Google-like interface.
+* Variables are organized hierarchically, similar to a file system, where related variables are stored in "topic" folders.
+* Users interact with English-readable descriptions (e.g., "Brand awareness") instead of the traditional identifiers used in programing (e.g. q7_aware_grid). In particular, variable names can contain spaces and punctuation and should be capitalized in a civilized manner. 
+* Crunch will support different views of variables. This is not currently implemented, but a major focus in 2017 will be to organize variables in a graph to support different analytic tasks (e.g., compare all brands on the same metric or compare various metrics for a single brand or do a time series analysis).
+
+
 Every Crunch Dataset has a **Hierarchical Order** structure which determines
 how variables are ordered and grouped in the left-hand side navigation pane
 in the Crunch UI.
