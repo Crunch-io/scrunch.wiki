@@ -1,7 +1,7 @@
 Introduction
 ============
 
-##Crunch Philosophy##
+##Crunch philosophy for dataset navigation
 
 Today, datasets can have hundreds or even thousands of variables. In the big data future, there may be millions of variables in a big dataset. Legacy tools assumed that a dataset contained only a few variables, which could be displayed in a linear order. Crunch introduces a number of innovations:
 
@@ -10,12 +10,17 @@ Today, datasets can have hundreds or even thousands of variables. In the big dat
 * Users interact with English-readable descriptions (e.g., "Brand awareness") instead of the traditional identifiers used in programing (e.g. q7_aware_grid). In particular, variable names can contain spaces and punctuation and should be capitalized in a civilized manner. 
 * Crunch will support different views of variables. This is not currently implemented, but a major focus in 2017 will be to organize variables in a graph to support different analytic tasks (e.g., compare all brands on the same metric or compare various metrics for a single brand or do a time series analysis).
 
-##Crunch Support for Orderings
+The notes here are related only to hierarchical orderings, but it is important to keep in mind that the various ways of navigating a dataset will interact and have implications for one another.
+
+##Crunch support for hierarchical orderings
 
 The current Crunch interface will be revised to facilitate better support for hierarchical orderings for users and programmers. 
 
 1. Variable and Group names will be limited to 40 characters and may not contain the pipe (|) character, which will be reserved for indicating orderings.
-1. Each variable will have a fully qualified path name, e.g. "|Wave 1|Demographics|Family income (2015)". 
+1. Each variable will have a fully qualified path name, e.g. "Wave 1|Demographics|Family income (2015)".
+1. The elements of a fully qualified path are separated by pipes. The last element must be the name of a variable. All preceding elements must be group names.
+1. We are working on a proposal to support symbolic links to variables, so that the same variable may appear in multiple groups without copying the variable. Details of this have not been worked out yet.
+1. Each user may have a folder of derived variables (called "My Variables") which is always displayed first in the accordion. 
 
 
 Every Crunch Dataset has a **Hierarchical Order** structure which determines
