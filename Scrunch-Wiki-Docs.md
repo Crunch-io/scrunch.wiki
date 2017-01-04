@@ -2,9 +2,13 @@
 
 A high level view and getting set up.
 
-Overview | Installation
+* Overview 
+* Installation
 
 # SCrunch Core
 
-Introduction
-Reference
+The core of Scrunch API, the expression filter reference and the classes and methods reference docs. 
+
+* Introduction
+* Scrunch Reference
+* Expression Filters Reference
