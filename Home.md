@@ -1,22 +1,6 @@
-# Getting Started
+# Google Docs
 
-A high level view and getting set up.
+While the documentation and the library is in development mode we will discuss the design and pieces in a Google Doc.
 
-* [[Overview|Overview]]
+https://docs.google.com/document/d/1tnk_kPzsyWgSbXAyi1m5v17LG3t6L0OuzUgPGiqJrUQ/edit?usp=sharing
 
-# SCrunch Core
-
-* [[Introduction|Introduction]]
-* [[SCrunch Reference|Scrunch-Reference]]
-* [[Expression Filter Reference|Expressions-Reference]]
-* [[Advanced Functionality|Advanced]]
-
-
-# Refactor Proposals
-
-* [[Ordering|Ordering-proposal]]
-* [[Recode/Combine|Recode-Proposal]]
-
-# Other
-
-* [[Original API Draft]]
