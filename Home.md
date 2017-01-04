@@ -2,8 +2,7 @@
 
 A high level view and getting set up.
 
-* Overview
-* Installation
+* [[Overview|Overview]]
 
 # SCrunch Core
 
