@@ -15,5 +15,5 @@ The core of Scrunch API, the expression filter reference and the classes and met
 
 # Refactor proposals
 
-* Ordering API Proposal
-* Recode/Combine API Proposal
+* [[Ordering API Proposal|Ordering-proposal]]
+* [[Recode/Combine API Proposal|Recode-Proposal]]
