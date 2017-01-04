@@ -15,3 +15,8 @@ In it the two most significant pieces are the Class and Functions helpers introd
 
 ### Checking the Installed SCrunch Version
 
+## Developing SCrunch
+
+### How to check out the code
+
+### How to run the tests
