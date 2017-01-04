@@ -12,3 +12,8 @@ The core of Scrunch API, the expression filter reference and the classes and met
 * Introduction
 * Scrunch Reference
 * Expression Filters Reference
+
+# Refactor proposals
+
+* Ordering API Proposal
+* Recode/Combine API Proposal
