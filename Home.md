@@ -9,6 +9,8 @@ A high level view and getting set up.
 * [[Introduction|Introduction]]
 * [[SCrunch Reference|Scrunch-Reference]]
 * [[Expression Filter Reference|Expressions-Reference]]
+* [[Advanced Functionality|Advanced]]
+
 
 # Refactor Proposals
 
