@@ -10,8 +10,8 @@ A high level view and getting set up.
 The core of Scrunch API, the expression filter reference and the classes and methods reference docs. 
 
 * Introduction
-* Scrunch Reference
-* Expression Filters Reference
+* [[Scrunch Reference|Scrunch-Reference]]
+* [[Expression Filters Reference|Expressions-Reference]]
 
 # Refactor proposals
 
