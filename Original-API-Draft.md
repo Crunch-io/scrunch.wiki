@@ -1,15 +1,15 @@
-PyCrunch API draft (Omnibus)
+PyCrunch API draft
 
 1. Drop rules
 
 Drop rules are use to delete invalid cases --respondents who spent too little time answering the survey ("speeders"), cases with inconsistent data, etc. In Crunch, these are supported using "exclusion filters," which are specified using a logical expression.
 
-For example, suppose `Omnibus` is the name of a crunch dataset (assigned to the Python object `ds` ) and `disposition` is the alias of a variable in this dataset:
+For example, suppose `client_dataset` is the name of a crunch dataset (assigned to the Python object `ds` ) and `disposition` is the alias of a variable in this dataset:
 
 
     import pycrunch as pc
     session = pc.login(credentials)
-    ds = session.datasets.open(name = "Omnibus")
+    ds = session.datasets.open(name = "client_dataset")
     ds.exclude(where = "disposition != 'complete'")
 
 Here, `disposition` is a categorical variable in crunch and `"complete"` is the a category label. An equivalent expression would be to use the `.value()` method to reference the numeric code assigned to the `"complete"` category of disposition:
@@ -145,24 +145,6 @@ The targets are a dict with keys giving aliases of variables in the data set and
 
 We will need to determine some rules for when the weighting code is executed (e.g., after the total number of interviews completed is at least some minimum number, with at least one case in each marginal cell?)
 
-
-----------
-6. Counts
-
-Even though this is not related to Omnibus we do have a need for an interface to provide us with counts of data coming from the Datum streamed datasets.
-
-The DIU is already writing code to extract some count information from cunch for which we could do helpers:
-
-https://yougov.kilnhg.com/Code/Repositories/DIU/quad/Files/quad/library/model/definition.py?rev=a4efbda379ab#201-279
-
-Describing what they are doing in that piece of code Ben mentioned in slack:
-
-
-  [10:02 AM]  
-  we create a single filter for 'brandindex respondents' at the minute and the url of that filter is stored in `filter_url` 
-  [10:03 AM] 
-  the counts endpoint takes everything in JSON inside query parameters which is slightly odd, but hopefully that example shows how the calls need to look
-  Comparison to RCrunch
 
 The PyCrunch streaming API is intended to be executed automatically and, for the most part, once. For example, a derived variable is created and then Crunch handles updates as additional data is received. An exception is weighting, where the weights will need to be recomputed periodically.
 
