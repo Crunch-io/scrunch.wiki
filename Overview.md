@@ -14,35 +14,43 @@ In it the two most significant pieces are the Class and Functions helpers introd
 
 ### Install using pip
 
-Scrunch requires the development version of pycrunch to be installed, so install it from the repository:
+SCrunch is not available through pypi yet, in the meantime you can install the library by [checking out the code](#how-to-check-out-the-code) and then installing it manually, to install it please do the following:
 
-```
-pip install git+https://github.com/Crunch-io/pycrunch#pycrunch
-```
+1. [check out the code](#how-to-check-out-the-code)
+2. get into the directory: 
 
-Also, install scrunch from the repository to get the latest development version:
+  ```
+  cd scrunch
+  ```
+3. execute the `pip install` command:
 
-```
-pip install git+https://github.com/Crunch-io/scrunch#scrunch  
-```
+  ```
+  pip install -r requirements.txt
+  ```
 
-*NOTE*: _package is not yet available through pypi._
+All done, you should have the latest version of the pycrunch and scrunch libraries installed.
 
-### Install using setup.py
+### How to update SCrunch
 
-If you don't have the source code yet, follow the instructions on [how to check out the code](#how-to-check-out-the-code).
+Updating scrunch requires you to pull all changes committed to the repository and reinstall the library, do it with the following commands:
 
-Scrunch requires the development version of pycrunch to be installed, so install it from the repository:
+1. get into the directory: 
 
-```
-pip install git+https://github.com/Crunch-io/pycrunch#pycrunch
-```
+  ```
+  cd scrunch
+  ```
 
-Now install scrunch with the following command:
+2. pull all changes:
 
-```
-python setup.py install
-```
+  ```
+  git pull origin master
+  ```
+
+3. once again, execute the `pip install` command:
+
+  ```
+  pip install -r requirements.txt
+  ```
 
 ### Checking the Installed SCrunch Version
 
