@@ -1,6 +1,30 @@
+# scrunch
+
+## Functions
+
+###### `scrunch.connect`(user, pw, site_url="https://app.crunch.io/api/")
+
+Log in to Crunch with a user/pw; return the top-level Site payload. Using 
+this stores a reference to the session created in pycrunch.session for future use. 
+
+###### `scrunch.get_dataset`(dataset, site=None)
+
+Imported from `scrunch.datasets.get_dataset` for ease of access.
+
+Retrieve a reference to a given dataset (either by name, or ID) if it exists.
+
+This method uses the library singleton session if the optional "site"
+parameter is not provided.
+
+Also passing editor=True to it will automatically change the editor the logged in user.
+
+Returns a Dataset Entity record if the dataset exists.
+Raises a KeyError if a 404 is returned from Crunch API.
+
 # scrunch.datasets
 
 ## Functions
+
 
 ###### `scrunch.datasets.aliases_to_urls`(ds, variable_url, response_map)
 
@@ -20,14 +44,7 @@ Maps subvariable aliases to urls
 
 ###### `scrunch.datasets.download_file`(url, filename)
 
-###### `scrunch.datasets.get_dataset`(dataset, site=None)
 
-Retrieve a reference to a given dataset (either by name, or ID) if it exists.
-This method uses the library singleton session if the optional "site"
-parameter is not provided.
-
-Returns a Dataset Entity record if the dataset exists.
-Raises a KeyError if no such dataset exists.
 
 ###### `scrunch.datasets.validate_category_map`(map)
 
