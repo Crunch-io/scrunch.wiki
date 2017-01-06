@@ -1,17 +1,5 @@
 # scrunch.datasets
 
-
-
-## Variables
-
-###### `scrunch.datasets.REQUIRED_VALUES`
-
-###### `scrunch.datasets.REQUIRES_RESPONSES`
-
-###### `scrunch.datasets.SKELETON`
-
-
-
 ## Functions
 
 ###### `scrunch.datasets.aliases_to_urls`(ds, variable_url, response_map)
