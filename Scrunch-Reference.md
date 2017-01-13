@@ -9,20 +9,22 @@ this stores a reference to the session created in pycrunch.session for future us
 
 ##### `scrunch.get_dataset`(dataset, site=None, editor=False)
 
-Imported from `scrunch.datasets.get_dataset` for ease of access.
-
-`dataset` can be either a dataset name, or ID if it exists. 
+Imported from `scrunch.datasets.get_dataset` for ease of access. `dataset` can be either a dataset name, or ID. 
 
 If the `site` parameter isn't provided the library will try to use automatically the following authentication methods:
 
 - An existing session, if the user has done a previous `scrunch.connect` in the current execution environment.
 - `CRUNCH_USERNAME` and `CRUNCH_PASSWORD` environment variables:
+
     export CRUNCH_USERNAME=me@mycompany.com;
     export CRUNCH_PASSWORD=yourpassword;
+
 - A `crunch.ini` file with CRUNCH_USERNAME and CRUNCH_PASSWORD keywords wrapped in a section named DEFAULT:
+
     [DEFAULT]
     CRUNCH_USERNAME=me@mycompany.com
     CRUNCH_PASSWORD=yourpassword
+
 
 Also passing `editor=True` to it will automatically change the editor to the logged in user.
 
