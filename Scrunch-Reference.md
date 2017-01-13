@@ -2,12 +2,12 @@
 
 ## Functions
 
-###### `scrunch.connect`(user, pw, site_url="https://app.crunch.io/api/")
+##### `scrunch.connect`(user, pw, site_url="https://app.crunch.io/api/")
 
 Log in to Crunch with a user/pw; return the top-level Site payload. Using 
 this stores a reference to the session created in pycrunch.session for future use. 
 
-###### `scrunch.get_dataset`(dataset, site=None, editor=False)
+##### `scrunch.get_dataset`(dataset, site=None, editor=False)
 
 Imported from `scrunch.datasets.get_dataset` for ease of access.
 
