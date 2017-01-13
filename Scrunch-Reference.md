@@ -16,14 +16,14 @@ If the `site` parameter isn't provided the library will try to use automatically
 - An existing session, if the user has done a previous `scrunch.connect` in the current execution environment.
 - `CRUNCH_USERNAME` and `CRUNCH_PASSWORD` environment variables:
 
-    export CRUNCH_USERNAME=me@mycompany.com;
-    export CRUNCH_PASSWORD=yourpassword;
+>     export CRUNCH_USERNAME=me@mycompany.com;
+>     export CRUNCH_PASSWORD=yourpassword;
 
 - A `crunch.ini` file with CRUNCH_USERNAME and CRUNCH_PASSWORD keywords wrapped in a section named DEFAULT:
 
-    [DEFAULT]
-    CRUNCH_USERNAME=me@mycompany.com
-    CRUNCH_PASSWORD=yourpassword
+>     [DEFAULT]
+>     CRUNCH_USERNAME=me@mycompany.com
+>     CRUNCH_PASSWORD=yourpassword
 
 
 Also passing `editor=True` to it will automatically change the editor to the logged in user.
