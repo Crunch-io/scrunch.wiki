@@ -7,16 +7,24 @@
 Log in to Crunch with a user/pw; return the top-level Site payload. Using 
 this stores a reference to the session created in pycrunch.session for future use. 
 
-###### `scrunch.get_dataset`(dataset, site=None)
+###### `scrunch.get_dataset`(dataset, site=None, editor=False)
 
 Imported from `scrunch.datasets.get_dataset` for ease of access.
 
-Retrieve a reference to a given dataset (either by name, or ID) if it exists.
+`dataset` can be either a dataset name, or ID if it exists. 
 
-This method uses the library singleton session if the optional "site"
-parameter is not provided.
+If the `site` parameter isn't provided the library will try to use automatically the following authentication methods:
 
-Also passing editor=True to it will automatically change the editor the logged in user.
+- An existing session, if the user has done a previous `scrunch.connect` in the current execution environment.
+- `CRUNCH_USERNAME` and `CRUNCH_PASSWORD` environment variables:
+    export CRUNCH_USERNAME=me@mycompany.com;
+    export CRUNCH_PASSWORD=yourpassword;
+- A `crunch.ini` file with CRUNCH_USERNAME and CRUNCH_PASSWORD keywords wrapped in a section named DEFAULT:
+    [DEFAULT]
+    CRUNCH_USERNAME=me@mycompany.com
+    CRUNCH_PASSWORD=yourpassword
+
+Also passing `editor=True` to it will automatically change the editor to the logged in user.
 
 Returns a Dataset Entity record if the dataset exists.
 Raises a KeyError if a 404 is returned from Crunch API.
