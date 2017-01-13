@@ -19,7 +19,7 @@ If the `site` parameter isn't provided the library will try to use automatically
 >     export CRUNCH_USERNAME=me@mycompany.com;
 >     export CRUNCH_PASSWORD=yourpassword;
 
-- A `crunch.ini` file with CRUNCH_USERNAME and CRUNCH_PASSWORD keywords wrapped in a section named DEFAULT:
+- A `crunch.ini` file with `CRUNCH_USERNAME` and `CRUNCH_PASSWORD` keywords wrapped in a section named DEFAULT:
 
 >     [DEFAULT]
 >     CRUNCH_USERNAME=me@mycompany.com
