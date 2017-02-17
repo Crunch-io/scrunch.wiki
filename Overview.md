@@ -196,4 +196,4 @@ All available tox environments are: `py27, py34, py35, py36, flake8, isort`
 
 # Having issues?
 
-If you find anything wrong during the installation or usage of this library please open an ticket in the [issue tracker](https://github.com/Crunch-io/scrunch/issues) or submit a pull request if you managed to fix it by yourself.
+If you find anything wrong during the installation or usage of this library please open a ticket in the [issue tracker](https://github.com/Crunch-io/scrunch/issues) or submit a pull request if you managed to fix it by yourself.
