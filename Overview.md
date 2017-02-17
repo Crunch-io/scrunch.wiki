@@ -159,7 +159,7 @@ Should produce something like this:
 2.5.0 imported from /Users/dmo/.virtualenvs/scrunch/lib/python3.4/site-packages/tox/__init__.py
 ```
 
-If it fails is because it is not installed, make it available by executing:
+If it fails is because tox is not installed, make it available by executing:
 
 ```
 pip insall -r dev_requirements.txt
