@@ -143,4 +143,57 @@ Results (3.13s):
 
 ```
 
-If you found anything wrong during the installation please open an issue in the [issue tracker](https://github.com/Crunch-io/scrunch/issues) or submit a pull request if you managed to fix it by yourself.
+### Run tests using tox
+
+This project uses tox to execute the test suite against all supported python versions, also it checks code quality with flake8 and isort.
+
+Check your installed tox version by executing:
+
+```
+tox --version
+```
+
+Should produce something like this:
+
+```
+2.5.0 imported from /Users/dmo/.virtualenvs/scrunch/lib/python3.4/site-packages/tox/__init__.py
+```
+
+If it fails is because it is not installed, make it available by executing:
+
+```
+pip insall -r dev_requirements.txt
+```
+
+We can run all tox enviroments at once by just executing the `tox` command, it will run all tests for all configured python versions plus flake8 and isort.
+
+```
+tox
+...TRIMMED// progress of tests for each environment ... 
+___________________ summary ___________________
+  py27: commands succeeded
+  py34: commands succeeded
+  py35: commands succeeded
+  py36: commands succeeded
+  flake8: commands succeeded
+  isort: commands succeeded
+  congratulations :)
+```
+
+You must have all supported python versions on your development machine in order to execute `tox`, if you don't have one of the supported python versions you still have the ability to run tox for a specific python version or other environments by passing the environment name to the `tox` command with `-e ENV_NAME`, something like:
+
+```
+tox -e py35
+```
+
+or 
+
+```
+tox -e flake8
+```
+
+All available tox environments are: `py27, py34, py35, py36, flake8, isort`
+
+# Having issues?
+
+If you find anything wrong during the installation or usage of this library please open an ticket in the [issue tracker](https://github.com/Crunch-io/scrunch/issues) or submit a pull request if you managed to fix it by yourself.
