@@ -14,6 +14,14 @@ mtables = ds.multitables
 
 The collection or list `mtables` is an iterable of Multitable (possibly instances of Shoji:Tuple) elements present in the given dataset. Accessing individual multitable elements can be done with; `mtables['Benchmark']`, where `Benchmark` is the name of the multitable we are trying to access.
 
+A multitable object should allow the editing of itself with the method:
+
+```python
+def edit(name=None, template=None, transform=None, is_public=None)
+```
+
+The arguments to this method are described below on the Dataset method `create_multitable`.
+
 ## Dataset scope
 
 Multitables are elements that belong in datasets and for that reason the `Dataset` class would required to define a method for declaring new multitables. The proposal is to have a method `create_multitable` that exposes high level syntactic sugar for declaring the contents of the multitable template.
