@@ -1,0 +1,63 @@
+# Multitables
+
+This document is a draft proposal for supporting multitables in Scrunch. The documentation used can be found at: http://docs.crunch.io/#multitables and http://docs.crunch.io/#multitables163.
+
+## Multitable object
+
+Since datasets can have one or many multitables declared, a Multitable object is required to represent this complex structures. The immediate idea is to have a collection of Multitable objects in the Dataset object, this would allow syntax such as:
+
+```python
+ds = get_dataset('My dataset')
+
+mtables = ds.multitables
+```
+
+The collection or list `mtables` is an iterable of Multitable (possibly instances of Shoji:Tuple) elements present in the given dataset. Accessing individual multitable elements can be done with; `mtables['Benchmark']`, where `Benchmark` is the name of the multitable we are trying to access.
+
+## Dataset scope
+
+Multitables are elements that belong in datasets and for that reason the `Dataset` class would required to define a method for declaring new multitables. The proposal is to have a method `create_multitable` that exposes high level syntactic sugar for declaring the contents of the multitable template.
+
+```python
+def create_multitable(name, template, transform=None, is_public=false):
+    pass
+```
+
+Where:
+* **name:** A string naming the multitable
+* **template:** A dictionary representation of http://docs.crunch.io/#template-query
+* **transform:** A dictionary representation of http://docs.crunch.io/#transforming-analyses-for-presentation
+* **is_public:** A boolean indicating if other users are allowed to see this multitable.
+
+### template
+
+The template construct should be a dictionary keyed by variable name and the value represents an operation or function on the variable in the form of an scrunch expression; like the following:
+
+```python
+template = {
+    'age': 'age > 7',
+    'gender': 'gender',
+    'race': 'race.any([1,2,3])'    
+}
+```
+
+### transform
+
+A transform expression is applied to each variable in the multitable. We need it to be a dictionary in order to map it with the variables declared in the `template`:
+
+```python
+tranform = {
+    'gender': [
+        {
+            "id": 1,
+            "name": "18-29",
+            "missing": false
+        },
+        {
+            "id": 2,
+            "name": "30-44",
+            "missing": false
+        }
+    ]
+}
+```
