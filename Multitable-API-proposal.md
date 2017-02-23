@@ -23,7 +23,7 @@ def edit(name=None, template=None, transform=None, is_public=None):
 
 The arguments to this method are described below on the Dataset method `create_multitable`.
 
-### Tabooks
+### Tabbooks
 Tabooks are exports of the current multitable. In order to keep harmony in the naming with the rest of scrunch we propose `export()`:
 
 ```python
