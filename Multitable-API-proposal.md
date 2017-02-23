@@ -46,7 +46,7 @@ template = {
 A transform expression is applied to each variable in the multitable. We need it to be a dictionary in order to map it with the variables declared in the `template`:
 
 ```python
-tranform = {
+transform = {
     'gender': [
         {
             "id": 1,
