@@ -23,6 +23,13 @@ def edit(name=None, template=None, transform=None, is_public=None):
 
 The arguments to this method are described below on the Dataset method `create_multitable`.
 
+Tabooks are exports of the current multitable. In order to keep harmony in the naming with the rest of scrunch we propose `export()`:
+
+```python
+mtbl = ds.multitables['Benchmark']
+mtbl.export('path/to/save/')
+```
+
 ## Dataset scope
 
 Multitables are elements that belong in datasets and for that reason the `Dataset` class would required to define a method for declaring new multitables. The proposal is to have a method `create_multitable` that exposes high level syntactic sugar for declaring the contents of the multitable template.
