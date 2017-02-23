@@ -53,13 +53,13 @@ Where:
 
 ### template
 
-The template construct should be a dictionary keyed by variable name and the value represents an operation or function on the variable in the form of an scrunch expression; like the following:
+The template construct should be a list of tuples, where each tuple has a variable name and the expression that represents the function on the variable in the form of an scrunch expression. It needs to be a list in order to preserve ordering, this is important in multitables as they will be shown in order in the UI.
 
 ```python
-template = {
-    'age': 'age > 7',
-    'gender': 'gender',
-    'race': 'race.any([1,2,3])'    
+template = [
+    ('age', 'age > 7'),
+    ('gender', 'gender'),
+    ('race', 'race.any([1,2,3]))'    
 }
 ```
 
