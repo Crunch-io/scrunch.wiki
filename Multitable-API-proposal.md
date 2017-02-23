@@ -1,8 +1,8 @@
 # Multitables
 
-This document is a draft proposal for supporting multitables in Scrunch. The documentation used can be found at: http://docs.crunch.io/#multitables and http://docs.crunch.io/#multitables163.
+This document is a draft proposal for supporting multitables in Scrunch. The documentation for multitables can be found at: http://docs.crunch.io/#multitables and http://docs.crunch.io/#multitables163.
 
-## Multitable object
+## Multitable class
 
 Since datasets can have one or many multitables declared, a Multitable object is required to represent this complex structures. The immediate idea is to have a collection of Multitable objects in the Dataset object, this would allow syntax such as:
 
@@ -12,7 +12,7 @@ ds = get_dataset('My dataset')
 mtables = ds.multitables
 ```
 
-The collection or list `mtables` is an iterable of Multitable (possibly instances of Shoji:Tuple) elements present in the given dataset. Accessing individual multitable elements can be done with; `mtables['Benchmark']`, where `Benchmark` is the name of the multitable we are trying to access.
+The collection or list `mtables` is an iterable of Multitable (possibly instances of Shoji:Tuple) elements present in the given dataset. Accessing individual multitable elements can be done with; `mtables['Benchmark']`, where `Benchmark` is the name of the multitable we are trying to access. This fits the dictionary interface because multitable names must be unique on a dataset.
 
 A multitable object should allow the editing of itself with the method:
 
@@ -25,11 +25,11 @@ The arguments to this method are described below on the Dataset method `create_m
 
 ### Tabbooks
 
-Tabooks are exports of the current multitable. In order to keep harmony in the naming with the rest of scrunch we propose `export()`:
+Tabbooks are exports of the current multitable. In order to keep harmony in the naming with the rest of scrunch we propose a method named `export()`, which receives a path in the filesystem where the exported multitable will be saved. The format by default for the exported file is Excel (.xlsx).
 
 ```python
 mtbl = ds.multitables['Benchmark']
-mtbl.export('path/to/save/')
+mtbl.export('/home/Benchmark.xlsx')
 ```
 
 ### Multitable as Dataframe
@@ -73,12 +73,12 @@ transform = {
         {
             "id": 1,
             "name": "18-29",
-            "missing": false
+            "missing": False
         },
         {
             "id": 2,
             "name": "30-44",
-            "missing": false
+            "missing": False
         }
     ]
 }
