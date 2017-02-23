@@ -17,7 +17,8 @@ The collection or list `mtables` is an iterable of Multitable (possibly instance
 A multitable object should allow the editing of itself with the method:
 
 ```python
-def edit(name=None, template=None, transform=None, is_public=None)
+def edit(name=None, template=None, transform=None, is_public=None):
+    ...
 ```
 
 The arguments to this method are described below on the Dataset method `create_multitable`.
@@ -28,7 +29,7 @@ Multitables are elements that belong in datasets and for that reason the `Datase
 
 ```python
 def create_multitable(name, template, transform=None, is_public=false):
-    pass
+    ...
 ```
 
 Where:
