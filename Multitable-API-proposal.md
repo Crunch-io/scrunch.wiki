@@ -24,12 +24,17 @@ def edit(name=None, template=None, transform=None, is_public=None):
 The arguments to this method are described below on the Dataset method `create_multitable`.
 
 ### Tabbooks
+
 Tabooks are exports of the current multitable. In order to keep harmony in the naming with the rest of scrunch we propose `export()`:
 
 ```python
 mtbl = ds.multitables['Benchmark']
 mtbl.export('path/to/save/')
 ```
+
+### Multitable as Dataframe
+
+Multitables should be easily exported to Pandas Dataframe. The Multitable class should expose a method `to_dataframe()` that returns a Pandas dataframe.
 
 ## Dataset scope
 
