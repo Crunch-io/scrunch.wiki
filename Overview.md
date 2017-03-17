@@ -194,6 +194,22 @@ tox -e flake8
 
 All available tox environments are: `py27, py34, py35, py36, flake8, isort`
 
+### Run integration tests
+
+It is possible to run a set of integration tests against a real API endpoint, it is necessary to make the following environment variables available:
+
+ * `SCRUNCH_HOST`: Point to the API host `https://app.crunch.io/` 
+ * `SCRUNCH_USER`: An email address to log in as (Must be an advanced Crunch.io user)
+ * `SCRUNCH_PASS`: Password for the given user
+
+Then, run the tests with the following command from the repository root:
+
+```
+$ py.test integration/
+```
+
+Which will run all the test files under the `integration` directory.
+
 # Having issues?
 
 If you find anything wrong during the installation or usage of this library please open a ticket in the [issue tracker](https://github.com/Crunch-io/scrunch/issues) or submit a pull request if you managed to fix it by yourself.
