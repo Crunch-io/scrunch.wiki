@@ -51,7 +51,7 @@ new_mt = ds.create_multitable(
 The arguments to the `create_multitable` method are:
 - `name`: the name for the new multitable. If the name is invalid, a `ValueError` exception is raised.
 - `template`: an **iterable** of one or more **template queries**, which define the _conditioning variables_ for the new multitable (see the **Template queries** section in this document for more details).
-- `is_public`: a boolean that determines if the new multitable belongs to the dataset (`True`) or if is a **personal multitable** (`False`). The default value is `False`.
+- `is_public`: a boolean that determines if the new multitable belongs to the dataset (`True`) or if it is a **personal multitable** (`False`). The default value is `False`.
 
 Upon success, the `create_multitable` method returns a `Multitable` object; otherwise a `MultitableCreateError` is raised with further details on the failure.
 
@@ -98,7 +98,7 @@ The `edit` method in the `Multitable` class is the means of manipulating multita
 The arguments to the `edit` method are:
 - `name`: a new name for the multitable. If the name is invalid, a `ValueError` exception is thrown.
 - `template`: an **iterable** of one or more **template queries**, which will overwrite the current ones for the existing multitable entity (see the **Template queries** section in this document for more details).
-- `is_public`: a boolean that determines if the multitable belongs to the dataset (`True`) or if is a **personal multitable** (`False`).
+- `is_public`: a boolean that determines if the multitable belongs to the dataset (`True`) or if it is a **personal multitable** (`False`).
 
 Upon successful edition, `edit` returns the current `Multitable` object. Else, a `MultitableEditError` is thrown with further details of the edit failure.
 
