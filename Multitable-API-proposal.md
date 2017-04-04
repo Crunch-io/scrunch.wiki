@@ -161,6 +161,12 @@ The `Multitable` class provides the `dataframe` method, which returns the multit
 df = ds.multitables['Benchmark'].dataframe()
 ```
 
+By default, the `dataframe` method selects **all variables** in the dataset to be included in the pandas DataFrame object. The `select` optional argument can be used to make an explicit selection of the variables to use. The `select` argument is expected to be an iterable of the names of the variables to use in the construction of the DataFrame object:
+
+```python
+df = ds.multitables['Benchmark'].dataframe(select=('age', 'gender', 'race'))
+```
+
 ## Template queries
 
 Both the `Dataset.create_multitable` and the `Multitable.edit` methods take a `template` parameter which is expected to be an **iterable** of one or more **template queries**.
