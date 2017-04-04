@@ -125,14 +125,33 @@ del ds.multitables['Benchmark']
 
 ### Tab books
 
-Tab books contain each variable in the dataset crosstabbed with a given multitable.
+Tab books contain a set of variables in the dataset crosstabbed with a given multitable.
 
-In this regard, the `Multitable` class provides the `export` method, which receives a path in the filesystem where the exported Tab book for the multitable will be saved. The format by default for the exported file is Excel (.xlsx).
+In this regard, the `Multitable` class provides the `export` method, which receives a path in the filesystem where the exported tab book for the current multitable will be saved. The `format` argument can be either `'xlsx'` (default) or `'json'`.
+
+Examples of usage:
 
 ```python
 mt = ds.multitables['Benchmark']
 mt.export(path='/home/User/Benchmark.xlsx')
 ```
+
+```python
+mt = ds.multitables['Benchmark']
+mt.export(path='/home/User/Benchmark.json', format='json')
+```
+
+By default, the `export` method selects **all variables** in the dataset to be crosstabbed with the current multitable. Nevertheless, the `select` optional argument can be used to make an explicit selection of the variables to use. The `select` argument is expected to be an iterable of the names of the variables to use in the tab book export:
+
+```python
+mt = ds.multitables['Benchmark']
+mt.export(path='/home/User/Benchmark.xlsx', select=('age', 'gender', 'race'))
+```
+
+Additionally, the `export` method supports the following optional arguments:
+- `filter`: the id of a Filter entity to apply to the tab book.
+- `weight`: the `alias` of the variable to use as weight for the tab book generation; if the weight is omitted, the currently selected weight is used. If `None` is provided, then the tab book generation will be unweighted.
+- `options`: additional options for the tab book generation, using the format defined in http://docs.crunch.io/#post-body-parameters.
 
 ### Multitable as a Pandas DataFrame
 
