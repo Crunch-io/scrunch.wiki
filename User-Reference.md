@@ -1,0 +1,467 @@
+# User Reference
+
+Scrunch is a Pythonic scripting library for cleaning data in Crunch. The following document describes the basic usage of scrunch.
+
+## Connect to the Crunch server
+
+Let’s start with a simple session and getting a Crunch dataset.
+
+#### `connect`
+
+Use the `connect` method to authenticate with the Crunch server.
+
+```python
+from scrunch import connect, get_dataset
+connection = connect(user="me@mycompany.com", pw="yourpassword")
+```
+
+The library will automatically detect the provided credentials and will create a persistent session from this point on.
+
+## Get a dataset
+
+When we get a dataset the existing connection is used (see above).
+
+#### `get_dataset`
+
+Getting a dataset as simple as:
+
+```python
+ds = get_dataset("Dataset X")
+```
+
+Sometimes datasets will belong to a project. In this case we need to pass the project parameter with the name or the id of the project to the get_dataset function.
+
+```python
+ds = get_dataset("Dataset X", project="Project Y")
+```
+
+## Editorship
+
+One crucial step when manipulating a dataset is that you need to be the dataset's current editor. There are two ways to achieve this.
+
+#### `editor`, `change_editor`
+
+Either take editorship when you get the dataset:
+
+```python
+ds = get_dataset("Example Dataset", editor=True)
+```
+
+Or set yourself as the editor by calling:
+
+```python
+ds.change_editor(user='me@mycompany.com')
+```
+
+## Settings
+
+The settings of the dataset can be accessed via the settings property:
+
+```python
+>>> ds.settings
+{
+    'viewers_can_export': False,
+    'min_base_size': 0,
+    'weight': None,
+    'viewers_can_change_weight': False
+}
+```
+
+The `dataset.settings` property is a read-only dictionary.
+
+#### `change_settings`
+
+Modification of settings is done through the `Dataset.change_settings` method, which currently takes the `viewers_can_export` and `viewers_can_change_weight` parameters in order to change the values of those dataset settings:
+
+```python
+ds.change_settings(viewers_can_export=True)
+ds.change_settings(viewers_can_export=False, viewers_can_change_weight=True)
+```
+
+The rest of the settings are currently read-only. Trying to change invalid or read-only settings raises a `ValueError` exception.
+
+## Savepoints
+
+Savepoints works as snapshots of the current state of the dataset. You can return to a savepoint later to undo whatever has been done to the dataset in the meantime.
+
+#### `create_savepoint`
+
+You can create savepoints with the following:
+
+```python
+ds.create_savepoint('savepoint description')
+```
+
+#### `load_savepoint`
+
+To revert changes and return to the previous savepoint do the following:
+
+```python
+ds.load_savepoint('savepoint description')
+```
+
+When loading a savepoint all savepoints after the one that is being loaded will be lost permanently.
+
+## Forks
+
+While editing the dataset you may want to work on a fork, which is a copy of the dataset that can be merged back onto the original later. The parent dataset keeps a record of any forks that may have been created from it.
+
+#### `fork`
+
+Starting with the instance of a dataset, use the `fork()` method to create a fork.
+
+```python
+ds_fork = ds.fork()
+```
+
+The resulting object is also a `scrunch.datasets.Dataset` instance and you can use it as with any other dataset instance.
+
+The owner of the fork is the user that created it unless the `preserve_owner` parameter is set to `True`, in which case the fork will be owned by the same User as its parent dataset:
+
+```python
+ds_fork = ds.fork(preserve_owner=True)
+```
+
+If the owner of the parent dataset is a Crunch Project (instead of a regular Crunch User), then the ownership will be preserved and the fork will be part of the same Project as its parent dataset, regardless of the `preserve_owner` parameter.
+
+#### `delete`
+
+The same way you can delete a dataset, the fork can be deleted calling the .delete() method:
+
+```python
+ds_fork.delete()
+```
+
+#### `delete_forks`
+
+It is also possible to delete all forks, just use the .delete_forks() method from the dataset. Note that here we are using the `ds` object, not the `ds_fork`.`
+
+```python
+ds.delete_forks()
+```
+
+## Logical expressions
+
+Logical expressions can be used in any place where a description or query against the dataset is needed. They can be composed using the following logical operators:
+
+| operator | meaning           |
+|----------|-------------------|
+| ==       | equal             |
+| !=       | unequal           |
+| >        | greater than      |
+| >=       | greater or equal  |
+| <        | less than         |
+| <=       | less or equal     |
+| and      | logical and       |
+| or       | logical or        |
+| in       | in list/tuple     |
+| any      | any(list/tuple)   |
+| all      | all(list/tuple)   |
+| not      | not in/any/all    |
+| r        | r(lower, upper)   |
+
+#### `r()`
+
+The `r()` helper function declares a range of integers but it must be wrapped in a brackets `[]`.
+
+The expression `[r(1,3), 6, 7]` automatically translates to `[1, 2, 3, 6, 7]`.
+
+For example:
+
+```python
+"age in [r(16,24)]"
+"q1.any([r(1,1000)]"
+```
+
+#### compound expressions
+
+Compound expressions are also possible, such as:
+
+```python
+"disposition != 0 or exit_status != 1"
+"(age in [r(35, 54)] and gender == 1) or region == 'London'"
+```
+
+#### dates
+
+Date expressions are supported as long as they are **ISO8601** compliant. That means that you may also provide only a partial representation of a complete ISO8601 datetime string as in the following examples:
+
+```python
+ds.exclude('starttime < "2015-01-01T00:00:00+00:00"') # complete iso8601 string
+ds.exclude('starttime < "2015-01-01T12:30"')          # day, hour, minute
+ds.exclude('starttime < "2015-01-01T12"')             # day, hour
+ds.exclude('starttime < "2015-01-01")')               # day only
+```
+
+## Exclusion filters
+
+Exclusion filters are used to hide invalid data. In the context of a survey this could be respondents who spent too little time answering it ("speeders"), rows with inconsistent data, etc.. In Crunch, this is done using exclusion filters, which are specified using a logical expression.
+
+For example, assume that we have a variable with the `alias` "disposition" in the dataset. Then apply the exclusion filter:
+
+```python
+ds.exclude("disposition != 'complete'")
+```
+
+In the above example *disposition* is a categorical variable and "complete" is the `name` of one of its categories.
+
+An equivalent expression could reference the `id` (or code) assigned to the that category instead:
+
+```python
+ds.exclude("disposition != 1")
+```
+
+It's possible to filter using two variables. This will compare the categorical names in the two variables:
+
+```python
+ds.exclude("income == household_income")
+```
+
+We can also exclude a list referencing either `id` or `name` and using either brackets `[]` or parenthesis `()`:
+
+```python
+ds.exclude("disposition in [0, 2]")
+ds.exclude("disposition in ('incomplete', 'screenout')")
+```
+
+If you want to exclude all missing or valid values for a given variable you can achieve that with the following examples:
+
+```python
+ds.exclude("missing(income)")
+ds.exclude("valid(income)")
+```
+
+## Dataset filters
+
+Datasets allow viewers and editors to add custom filters which can be reused on many features of the dataset. A filter is defined by a logical expression and is attached to the dataset.
+
+#### `add_filter`
+
+In order to add a filter to a dataset:
+
+```python
+ds.add_filter(expr='age > 21 and race == 3', name='myfilter')
+```
+
+Navigating a dataset's existing filters is done via the `filters` property.
+
+```python
+ds.filters['myfilter']
+```
+
+#### `edit`
+
+Filters are also editable:
+
+```python
+ds.filters['myfilter'].edit(expr='age > 18 and race == 2')
+```
+
+## Joining datasets
+
+It's possible to join to dataset by a common variable.
+
+#### `join`
+
+To do so we make use of the `join` method.
+
+```python
+ds1 = get_dataset('Dataset X')
+ds2 = get_dataset('Dataset Y')
+
+ds1.join(
+    left_var='uid',
+    right_ds=ds2,
+    right_var='uid',
+    columns=['languagepreference'],
+    filter="languagepreference == 3",
+    wait=True
+)
+```
+
+`columns` is a list of variables we want to join in the dataset.
+
+`filter` is a logical expression for filtering rows in the join operation.
+
+`wait` indicates that the method should wait for Crunch to finish the join or return a URL with the progress indicator.
+
+These last 3 arguments are optional.
+
+## Access and mutate variables
+
+Variables are available as members of the dataset object, like a dictionary. Like datasets they expose some attributes that can be changed and others that that can only be read.
+
+Editable attributes are: `name`, `description`, `view`, `notes` and `format`.
+
+The immutable attributes are: `id`, `alias`, `type`, `categories`, `discarded`* and `url`.
+
+#### `edit`
+
+To edit them the `Variable` class provides the `edit` method:
+
+```python
+ds['var'].edit(name='a short name', description='a different description')
+```
+
+#### `hide`, `unhide`
+
+The `discarded` attribute is actually edited using the dedicated helper methods `hide` and `unhide`:
+
+```python
+ds['var'].hide()
+ds['var'].unhide()
+```
+
+## Variable navigation/iteration
+
+Dataset variables behave as a Python dictionary in the sense of a Dataset being the structure and variables the elements or keys of the dictionary. Since dictionaries are referenced by key in this case the key is a variable `label` and a value is an instance of the class Variable.
+
+* `ds.keys()` → returns a list of variable `name` in the dataset
+* `ds.values()` → returns a list of `Variables` in the dataset
+* `ds.items()` → returns a list of tuples of type (key, value)
+
+Given this interface we can access a Dataset variable by using the Python dictionary syntax:
+
+```python
+var = ds[‘my_var’]
+```
+
+Or iterate over a datasets’s variables:
+
+```python
+for label, var in ds.items():
+	print(var.name)
+```
+
+#### Subvariables
+
+Just like the variables of a dataset, subvariables are equally iterable.
+
+```python
+var = ds[‘my_var’]
+subvar = var[‘my_subvariable’]
+```
+
+Scrunch also exposes dictionary-like iteration for subvariables.
+
+```
+for subvar in var:
+    print(subvar.name)
+```
+
+Subvariables support the `edit` method as `Variables` do, for example:
+
+	subvar.edit(name='new name')
+
+
+## Managing categories
+
+Categorical variables expose their categories as a `CategoryList` instance which is a subclass of `collections.OrderedDict`.
+
+```python
+>>> Dataset['categorical_variable'].categories
+CategoryList([
+	(1, Category(name="Yes", id=1, numeric_value=None, missing=False, selected=False)),
+    (2, Category(name="No", id=2, numeric_value=None, missing=False, selected=False)),
+    (-1, Category(name="No Data", id=2, numeric_value=None, missing=True, selected=False))
+])
+```
+
+#### `edit`
+
+It's possible to edit all attributes of the categories except their `id` using the `edit` method.
+
+```python
+>>> dataset['categorical_variable'].categories[1].edit(name="Sí", numeric_value=1)
+>>> dataset['categorical_variable'].categories[2].edit(numeric_value=2)
+>>> dataset['categorical_variable'].categories
+CategoryList([
+    (1, Category(name="Sí", id=1, numeric_value=None, missing=False, selected=False)),
+    (2, Category(name="No", id=2, numeric_value=2, missing=False, selected=False)),
+    (-1, Category(name="No Data", id=2, numeric_value=None, missing=True, selected=False))
+])
+```
+
+#### `reorder`
+
+Use the method `reorder`, which takes a `list` of `int` or `str` corresponding to either category `id` or `name`, to updates their order.
+
+```python
+>>> dataset['categorical_variable'].categories.reorder(2, 1, -1)
+>>> dataset['categorical_variable'].categories
+CategoryList([
+    (2, Category(name="No", id=2, numeric_value=2, missing=False, selected=False)),
+    (1, Category(name="Sí", id=1, numeric_value=None, missing=False, selected=False)),
+    (-1, Category(name="No Data", id=2, numeric_value=None, missing=True, selected=False))
+])
+```
+
+All unmentioned categories will remain at the end of the order, in their current order.
+
+## Exporting datasets
+
+Exporting datasets is as easy as:
+
+CSV export (the default):
+
+```python
+ds.export(path='/Downloads/ds.sav')
+```
+
+SPSS export:
+
+```python
+ds.export(path='/Downloads/ds.sav', format='spss')
+```
+
+#### `filter`, `variables`, `hidden`
+
+The export can also be refined in a number of ways. `filter` provides the ability to export a subset of rows and `variables` allows a subselection of variables. `hidden=True` allows you to export variables that are currently hidden (variable attribute `discarded=True`).
+
+```python
+ds.export(
+    path='/Dowloads/ds.csv',
+    filter='var1 == 4',
+    variables=['var1, var2'],
+    hidden=True
+)
+```
+
+`filter` may be a logical expression or an actual dataset `Filter` referenced as per `ds.filters["myfilter"]`.
+
+`variables` is a list of variable `alias`, `id` or objects.
+
+When `variables` is given `hidden` is ignored.
+
+#### `options`
+
+Additionally, an `options` argument in the `export` method accepts a `dict` for controlling the same export options seen in the Crunch UI. The default `options` values for each export format are:
+
+CSV export default `options`:
+
+```python
+options = {
+    'use_category_ids': True
+}
+```
+
+SPSS export default `options`:
+
+```python
+options = {
+    'prefix_subvariables': False,
+    'var_label_field': 'description'
+}
+```
+
+Example:
+
+```python
+ds.export(
+    path='/Downloads/ds.sav',
+    format='spss',
+    options={
+        'prefix_subvariables': True
+    }
+)
+```
