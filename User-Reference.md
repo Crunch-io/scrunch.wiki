@@ -37,11 +37,11 @@ Sometimes datasets will belong to a project. In this case we need to pass the pr
 ds = get_dataset("Dataset X", project="Project Y")
 ```
 
-## Editorship
+## Editorship / ownership
 
 One crucial step when manipulating a dataset is that you need to be the dataset's current editor. There are two ways to achieve this.
 
-#### `editor`
+#### `get_dataset(..., editor)`
 
 Either take editorship when you get the dataset:
 
@@ -55,6 +55,26 @@ Or set yourself as the editor by calling:
 
 ```python
 ds.change_editor(user='me@mycompany.com')
+```
+
+#### `editor`
+
+You can also check who the current editor is:
+
+```python
+>>> ds.editor
+
+"<User: email='me@mycompany.com'; id='892397ace5154b41b99b2dc04bd3ffc4'>"
+```
+
+#### `owner`
+
+Information on current owner is available in a similar way:
+
+```python
+>>> ds.owner
+
+"<User: email='me@mycompany.com'; id='f0df1fcb2d1e406d8361e6403d7b645d'>"
 ```
 
 ## Settings
@@ -417,7 +437,7 @@ new_var = ds.create_categorical(
 
 `multiple` controls whether or not the new variable should be created as a `multiple_response`. If `False` (the default) it will be created as a simple `categorical` (single response). If your `case` statements are not mutually exclusive you should make sure `multiple=True` in order to capture all of your `case` statements correctly.
 
-#### `combine`
+#### `combine_categories`
 
 This method combines a number of categories on a given variable into a new derived variable (single or multiple response). A `map` argument here takes the place of the `case` statement from `create_categorical` example because because the conditions for the new variable may only rely on the parent variable from which it is being created.
 
@@ -460,6 +480,18 @@ comb = ds.combine_categories(
 `missing` indicates which categories, if any, should be set to `missing` for aggregation purposes.
 
 A new variable created using `combine_categories` inherits the type of its parent, either `categorical` or `multiple_response`. This is because the same categories from the parent cannot be references more than once in the `map`, which means that defining overlapping combinations of responses in your `map` not allowed.
+
+#### 'copy_variable'
+
+This method adds a copy of an existing variable to the dataset. In the following example a copy of `genage5` is created:
+
+```python
+new_var = ds.copy_variable(
+    ds['genage5'],
+    alias='genage5_copy',
+    name='Copy of Gender/Age (5 groups)'
+)
+```
 
 ## Variable navigation/iteration
 
