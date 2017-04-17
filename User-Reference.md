@@ -273,6 +273,29 @@ ds.exclude("missing(income)")
 ds.exclude("valid(income)")
 ```
 
+#### `get_exclusion`
+
+You can also check the exclusion filter on a dataset at any time with the following:
+
+```python
+>>> ds.exclude('disposition != 1')
+>>> ds.get_exclusion()
+
+"disposition != 1"
+```
+
+This will print the exclusion filter but for a complicated filter the parentheses may be different between what was provided and the `get_exclusion` method. Rest assured the meaning of the exclusion filter is not affected by this difference. 
+
+This method can also be used to extend your filters in a convenient way:
+
+```python
+>>> ds.exclude('disposition != 1')
+>>> ds.exclude(ds.get_exclusion()  + 'exit_status >= 1'])
+>>> ds.get_exclusion()
+
+"disposition != 1 and exit_status >= 1"
+```
+
 ## Dataset filters
 
 Datasets allow viewers and editors to add custom filters which can be reused on many features of the dataset. A filter is defined by a logical expression and is attached to the dataset.
