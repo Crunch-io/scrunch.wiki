@@ -370,16 +370,16 @@ new_var = ds.create_categorical(
     name='Gender/Age (5 groups)',
     description='Gender by 18-24/25-34/35-44/45-54/55+',
     categories=[
-        {'id': 1, 'name': 'Men 18-24', 'case': 'profile_julesage == 1 and profile_julesage == 1'},
-        {'id': 2, 'name': 'Men 25-34', 'case': 'profile_julesage == 1 and profile_julesage == 2'},
-        {'id': 3, 'name': 'Men 35-44', 'case': 'profile_julesage == 1 and profile_julesage == 3'},
-        {'id': 4, 'name': 'Men 45-54', 'case': 'profile_julesage == 1 and profile_julesage == 4'},
-        {'id': 5, 'name': 'Men 55+', 'case': 'profile_julesage == 1 and profile_julesage == 5'}, 
-        {'id': 6, 'name': 'Womem 18-24', 'case': 'profile_julesage == 2 and profile_julesage == 1'},
-        {'id': 7, 'name': 'Womem 25-34', 'case': 'profile_julesage == 2 and profile_julesage == 2'},
-        {'id': 8, 'name': 'Womem 35-44', 'case': 'profile_julesage == 2 and profile_julesage == 3'},
-        {'id': 9, 'name': 'Womem 45-54', 'case': 'profile_julesage == 2 and profile_julesage == 4'},
-        {'id': 10, 'name': 'Womem 55+', 'case': 'profile_julesage == 2 and profile_julesage == 5'}], 
+        {'id': 1, 'name': 'Men 18-24', 'case': 'gender == 1 and agerange == 1'},
+        {'id': 2, 'name': 'Men 25-34', 'case': 'gender == 1 and agerange == 2'},
+        {'id': 3, 'name': 'Men 35-44', 'case': 'gender == 1 and agerange == 3'},
+        {'id': 4, 'name': 'Men 45-54', 'case': 'gender == 1 and agerange == 4'},
+        {'id': 5, 'name': 'Men 55+', 'case': 'gender == 1 and agerange == 5'}, 
+        {'id': 6, 'name': 'Women 18-24', 'case': 'gender == 2 and agerange == 1'},
+        {'id': 7, 'name': 'Women 25-34', 'case': 'gender == 2 and agerange == 2'},
+        {'id': 8, 'name': 'Women 35-44', 'case': 'gender == 2 and agerange == 3'},
+        {'id': 9, 'name': 'Women 45-54', 'case': 'gender == 2 and agerange == 4'},
+        {'id': 10, 'name': 'Women 55+', 'case': 'gender == 2 and agerange == 5'}], 
     multiple=False
 )
 ```
