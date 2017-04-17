@@ -31,6 +31,8 @@ ds = get_dataset("Dataset X")
 
 Sometimes datasets will belong to a project. In this case we need to pass the project parameter with the name or the id of the project to the get_dataset function.
 
+#### `project`
+
 ```python
 ds = get_dataset("Dataset X", project="Project Y")
 ```
@@ -39,13 +41,15 @@ ds = get_dataset("Dataset X", project="Project Y")
 
 One crucial step when manipulating a dataset is that you need to be the dataset's current editor. There are two ways to achieve this.
 
-#### `editor`, `change_editor`
+#### `editor`
 
 Either take editorship when you get the dataset:
 
 ```python
 ds = get_dataset("Example Dataset", editor=True)
 ```
+
+#### `change_editor`
 
 Or set yourself as the editor by calling:
 
@@ -114,7 +118,19 @@ Starting with the instance of a dataset, use the `fork()` method to create a for
 ds_fork = ds.fork()
 ```
 
-The resulting object is also a `scrunch.datasets.Dataset` instance and you can use it as with any other dataset instance.
+The resulting object is also a `scrunch.datasets.Dataset` instance and you can use it as with any other dataset instance. The fork 
+
+#### `name`, `description`
+
+The fork can be given a name and a description if desired. 
+
+```python
+ds_fork = ds.fork(name="Fork #1", description="Working version")
+```
+
+If `name` is not given then the one will be parsed automatically from `ds.name` in the form `"FORK #{} of {}".format(nforks + 1, ds.name)`, where `nforks` is the current number of forks attached to `ds`. It is usually better to allow the fork name to be parsed in this way. Provide a less technical `description` if needed.
+
+#### `preserve_owner`
 
 The owner of the fork is the user that created it unless the `preserve_owner` parameter is set to `True`, in which case the fork will be owned by the same User as its parent dataset:
 
@@ -139,6 +155,28 @@ It is also possible to delete all forks, just use the .delete_forks() method fro
 ```python
 ds.delete_forks()
 ```
+
+#### `merge`
+
+It's also possible to merge a fork back into its parent dataset using the `merge` method. This can be done by providing either the fork `id`, it's `name` or in cases where the fork name has been auto-parsed (as described above) then the fork number can be given either as `int` or `str`.
+
+```python
+ds.merge(ds_fork.id)
+ds.merge("Fork #1")
+ds.merge(1)
+ds.merge("1")
+```
+
+#### `autorollback`
+
+Sometimes when a fork is merged back into its parent dataset conflicts between the two are exposed. `autorollback` provides some control in this situation. This is an optional argument that is `True` by default.
+
+```python
+ds.merge(1, autorollback=False)
+```
+
+If `True` the parent dataset will be rolled back to the previous `savepoint` in case of a merge conflict.
+If `False` the parent dataset and fork will being left as-is.
 
 ## Logical expressions
 
@@ -193,9 +231,11 @@ ds.exclude('starttime < "2015-01-01T12"')             # day, hour
 ds.exclude('starttime < "2015-01-01")')               # day only
 ```
 
-## Exclusion filters
+## Exclusion filters (aka: drop rules)
 
 Exclusion filters are used to hide invalid data. In the context of a survey this could be respondents who spent too little time answering it ("speeders"), rows with inconsistent data, etc.. In Crunch, this is done using exclusion filters, which are specified using a logical expression.
+
+#### `exclude`
 
 For example, assume that we have a variable with the `alias` "disposition" in the dataset. Then apply the exclusion filter:
 
@@ -223,6 +263,8 @@ We can also exclude a list referencing either `id` or `name` and using either br
 ds.exclude("disposition in [0, 2]")
 ds.exclude("disposition in ('incomplete', 'screenout')")
 ```
+
+#### `missing`, `valid`
 
 If you want to exclude all missing or valid values for a given variable you can achieve that with the following examples:
 
@@ -312,6 +354,90 @@ ds['var'].hide()
 ds['var'].unhide()
 ```
 
+## Derived variables
+
+Scrunch provides a number of ways to add derived variables to a dataset.
+
+#### `create_categorical`
+
+This dataset method adds a new derived categorical (single or multiple response). 
+
+For example: 
+
+```python
+new_var = ds.create_categorical(
+    alias='genage5', 
+    name='Gender/Age (5 groups)',
+    description='Gender by 18-24/25-34/35-44/45-54/55+',
+    categories=[
+        {'id': 1, 'name': 'Men 18-24', 'case': 'profile_julesage == 1 and profile_julesage == 1'},
+        {'id': 2, 'name': 'Men 25-34', 'case': 'profile_julesage == 1 and profile_julesage == 2'},
+        {'id': 3, 'name': 'Men 35-44', 'case': 'profile_julesage == 1 and profile_julesage == 3'},
+        {'id': 4, 'name': 'Men 45-54', 'case': 'profile_julesage == 1 and profile_julesage == 4'},
+        {'id': 5, 'name': 'Men 55+', 'case': 'profile_julesage == 1 and profile_julesage == 5'}, 
+        {'id': 6, 'name': 'Womem 18-24', 'case': 'profile_julesage == 2 and profile_julesage == 1'},
+        {'id': 7, 'name': 'Womem 25-34', 'case': 'profile_julesage == 2 and profile_julesage == 2'},
+        {'id': 8, 'name': 'Womem 35-44', 'case': 'profile_julesage == 2 and profile_julesage == 3'},
+        {'id': 9, 'name': 'Womem 45-54', 'case': 'profile_julesage == 2 and profile_julesage == 4'},
+        {'id': 10, 'name': 'Womem 55+', 'case': 'profile_julesage == 2 and profile_julesage == 5'}], 
+    multiple=False
+)
+```
+
+`alias`, `name` and `description` will be inherited by the new variable directly.
+
+`categories` is a list of dictionaries with the required keys `id`, `name` and `case`. 
+
+`case` is the logical expression describing which respondents should be recoded into each `id` of the new variable. The `name` for each category will be shown in the UI. 
+
+`numeric_value` may also be given to a category `case` to set factors for each category if they need to differ from the `id` (for example in the calculation of a mean).
+
+`multiple` controls whether or not the new variable should be created as a `multiple_response`. If `False` (the default) it will be created as a simple `categorical` (single response). If your `case` statements are not mutually exclusive you should make sure `multiple=True` in order to capture all of your `case` statements correctly.
+
+#### `combine`
+
+This method combines a number of categories on a given variable into a new derived variable (single or multiple response). A `map` argument here takes the place of the `case` statement from `create_categorical` example because because the conditions for the new variable may only rely on the parent variable from which it is being created.
+
+For example:
+
+```python
+comb = ds.combine_categories(
+    ds['genage5'],
+    alias='Age5way',
+    name='5-way age',
+    description='18-24/25-34/35-44/45-54/55+',
+    categories={
+        1: '18-24',
+        2: '25-34',
+        3: '35-44',
+        4: '45-54',
+        5: '55+',
+        9: 'No answer'
+    },
+    map={
+        1: [1, 6],
+        2: [2, 7],
+        3: [3, 8],
+        4: [4, 9],
+        5: [5, 10],
+    },
+    default=9,
+    missing=[-1, 9]
+)
+```
+
+`alias`, `name` and `description` will be inherited by the new variable directly.
+
+`categories` is a dictionary of items in the form `{id: name}` that will be used to generate the new variable's metadata.
+
+`map` is a dictionary equivalent to a shorthand `case` statement, where the new variable's `id` is keyed to one or more of the parent variable's `id`s.
+
+`default` is where you can give the value that should be given if none of the items in the `map` apply to a given row of data.
+
+`missing` indicates which categories, if any, should be set to `missing` for aggregation purposes.
+
+A new variable created using `combine_categories` inherits the type of its parent, either `categorical` or `multiple_response`. This is because the same categories from the parent cannot be references more than once in the `map`, which means that defining overlapping combinations of responses in your `map` not allowed.
+
 ## Variable navigation/iteration
 
 Dataset variables behave as a Python dictionary in the sense of a Dataset being the structure and variables the elements or keys of the dictionary. Since dictionaries are referenced by key in this case the key is a variable `label` and a value is an instance of the class Variable.
@@ -323,14 +449,14 @@ Dataset variables behave as a Python dictionary in the sense of a Dataset being 
 Given this interface we can access a Dataset variable by using the Python dictionary syntax:
 
 ```python
-var = ds[‘my_var’]
+var = ds['my_var']
 ```
 
 Or iterate over a datasets’s variables:
 
 ```python
 for label, var in ds.items():
-	print(var.name)
+    print(var.name)
 ```
 
 #### Subvariables
@@ -338,21 +464,22 @@ for label, var in ds.items():
 Just like the variables of a dataset, subvariables are equally iterable.
 
 ```python
-var = ds[‘my_var’]
-subvar = var[‘my_subvariable’]
+var = ds['my_var']
+subvar = var['my_subvariable']
 ```
 
 Scrunch also exposes dictionary-like iteration for subvariables.
 
-```
+```python
 for subvar in var:
     print(subvar.name)
 ```
 
 Subvariables support the `edit` method as `Variables` do, for example:
 
-	subvar.edit(name='new name')
-
+```python
+subvar.edit(name='new name')
+```
 
 ## Managing categories
 
@@ -361,7 +488,7 @@ Categorical variables expose their categories as a `CategoryList` instance which
 ```python
 >>> Dataset['categorical_variable'].categories
 CategoryList([
-	(1, Category(name="Yes", id=1, numeric_value=None, missing=False, selected=False)),
+    (1, Category(name="Yes", id=1, numeric_value=None, missing=False, selected=False)),
     (2, Category(name="No", id=2, numeric_value=None, missing=False, selected=False)),
     (-1, Category(name="No Data", id=2, numeric_value=None, missing=True, selected=False))
 ])
