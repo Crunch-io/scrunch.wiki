@@ -592,6 +592,16 @@ CategoryList([
 
 All unmentioned categories will remain at the end of the order, in their current order.
 
+#### 'list'
+
+You can also quickly see the `id` values for each category using `list`:
+
+```python
+>>> list(dataset['categorical_variable'].categories)
+
+[2, 1, -1]
+```
+
 ## Exporting datasets
 
 Exporting datasets is as easy as:
