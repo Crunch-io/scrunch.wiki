@@ -328,18 +328,30 @@ In order to add a filter to a dataset:
 ds.add_filter(expr='age > 21 and race == 3', name='myfilter')
 ```
 
+#### `is_public`
+
+The filter can be made public, meaning that all users of the dataset will be able to apply see and apply it if desired.
+
+```python
+ds.add_filter(expr='age > 21 and race == 3', name='myfilter', is_public=True)
+```
+
+#### `edit`
+
 Navigating a dataset's existing filters is done via the `filters` property.
 
 ```python
 ds.filters['myfilter']
 ```
 
-#### `edit`
-
-Filters are also editable:
+In this way they are also editable:
 
 ```python
-ds.filters['myfilter'].edit(expr='age > 18 and race == 2')
+ds.filters['myfilter'].edit(
+    name='18+'
+    expression='age > 18 and race == 2',
+    is_public=False
+)
 ```
 
 ## Joining datasets
