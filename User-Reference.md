@@ -424,6 +424,7 @@ new_var = ds.create_categorical(
     alias='genage5', 
     name='Gender/Age (5 groups)',
     description='Gender by 18-24/25-34/35-44/45-54/55+',
+    notes='All UK adults',
     categories=[
         {'id': 1, 'name': 'Men 18-24', 'case': 'gender == 1 and agerange == 1'},
         {'id': 2, 'name': 'Men 25-34', 'case': 'gender == 1 and agerange == 2'},
@@ -439,7 +440,7 @@ new_var = ds.create_categorical(
 )
 ```
 
-`alias`, `name` and `description` will be inherited by the new variable directly.
+`alias`, `name`, `description` and `notes` will be inherited by the new variable directly.
 
 `categories` is a list of dictionaries with the required keys `id`, `name` and `case`. 
 
