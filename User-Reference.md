@@ -610,7 +610,7 @@ Exporting datasets is as easy as:
 CSV export (the default):
 
 ```python
-ds.export(path='/Downloads/ds.sav')
+ds.export(path='/Downloads/ds.csv')
 ```
 
 SPSS export:
