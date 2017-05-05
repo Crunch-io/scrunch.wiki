@@ -77,6 +77,15 @@ Information on current owner is available in a similar way:
 "<User: email='me@mycompany.com'; id='f0df1fcb2d1e406d8361e6403d7b645d'>"
 ```
 
+#### `change_owner`
+
+The owner of a dataset can be either a user or a project. In both cases the `change_owner`method is what you need to pass ownership between entities:
+
+```python
+ds.change_owner(user='me@mycompany.com')
+ds.change_owner(project='Coca-Cola')
+```
+
 ## Settings
 
 The settings of the dataset can be accessed via the settings property:
