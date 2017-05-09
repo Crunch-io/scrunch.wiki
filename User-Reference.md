@@ -611,6 +611,130 @@ You can also quickly see the `id` values for each category using `list`:
 
 [2, 1, -1]
 ```
+## Order and organization
+
+Variables can be ordered and organized into (nested) groups for convenience and clarity. There are two main classes involved, `Order` and `Group`.
+
+### `Order`
+
+The overall order of the dataset can be access using:
+
+```python
+ds.order
+```
+
+This will print the entire organization of the variables for the user in a way that mimics what you see in the accordion in the Crunch App. Importantly, a variable can only appear in the order once, so changing the order of the variables in any way _always_ means moving variables from one position to some other position.
+
+It's also possible to iterate of the order object. Since the contents of the order will be either groups or variables you can decide what to do in either case by testing for the instance type:
+
+```python
+for element in ds.order:
+    if isinstance(element, scrunch.datasets.Group):
+        do_something_with_group()
+    else:
+        do_something_with_var()
+```
+
+### `Group`
+
+The variable order comprises one or more groups and variables. There is always a root group (unnamed), that being the top level of the order. What you can see in the accordion before expanding any variable groups is the root group.
+
+Groups can be accessed from the order using a special path syntax that begins with a pipe character `|` and then delimits group names using further pipe characters.
+
+The root group:
+
+```python
+ds.order['|']
+```
+
+A group within another group:
+
+```python
+ds.order['|Parent group|Child group']
+```
+
+#### `create_group`
+
+To create a new group at the top level of the accordion, create it on the root group. When you create a group you must also provide a list of variable aliases that should be moved into the group.
+
+```python
+ds.order['|'].create_group(name='Demographics', alias=['gender', 'region'])
+```
+
+#### `rename`
+
+You may rename a group if necessary:
+
+```python
+ds.order['|Demographics'].rename('Demogs')
+```
+
+#### `append`
+
+You can append variables to an existing group:
+
+```python
+ds.order['|Demographics'].append(alias='age')
+ds.order['|Demographics'].append(alias=['religion', 'ethnicity'])
+```
+
+Remember that the root group is also a group, so to add a variable to the top-level of the order:
+
+```python
+ds.order['|'].append(alias='wave')
+```
+
+When you append a variable or list of variables to a group it will always be added at the end.
+
+#### `insert`
+
+To place a variable in a specific position use `insert`. 
+
+This can be used to insert at a `0`-based index position, for example at the start of the group rather than the end (which is what `append` will do):
+
+```python
+ds.order['|'].insert(alias='age', position=0)
+ds.order['|'].insert(alias=['religion', 'ethnicity'], position=0)
+```
+
+Or at a position relative to some other variable in the group:
+
+```python
+ds.order['|'].insert(alias='age', before='gender')
+ds.order['|'].insert(alias=['religion', 'ethnicity'], after='gender')
+```
+
+#### `move`
+
+Groups (besides the root group) and variables can be moved around within the order directly by specifying the path where they should end up. In both cases the `move` method is the same. When either a group or variable is moved to a new postion in the order the default will be for it to be appended at the end of the target group (equivalent to `position=-1`), however any other position can be given instead by providing a `0`-based index.
+
+Move a group:
+
+```ptyhon
+ds.order['|System|Timing'].move(path='|Excluded')
+ds.order['|System|Timing'].move(path='|Excluded', position=2)
+```
+
+Move a variable:
+
+```ptyhon
+# move a variable
+ds['age'].move(path='|')
+ds['age'].move(path='|', position=0)
+```
+
+Of course, when you move a group everything inside the group moves with it.
+
+## `reorder`
+
+It's also possible to simply reorder the contents of a group. This is useful when you need to re-position all items in the group or so many of them that it would be easier simply to name everything in the order that you need it.
+
+Since the contents of a group could be other groups or variables instructions for `reorder` are given to the `items` parameter:
+
+```python
+ds.order['|'].reorder(items=['user_id', 'music', 'religion', 'hobbies', 'Account Group'])
+ds.order['|Account Group|User Information'].reorder(items=['gender', 'first_name', 'last_name'])
+```
 
 ## Exporting datasets
 
