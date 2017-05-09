@@ -725,7 +725,7 @@ ds['age'].move(path='|', position=0)
 
 Of course, when you move a group everything inside the group moves with it.
 
-## `reorder`
+#### `reorder`
 
 It's also possible to simply reorder the contents of a group. This is useful when you need to re-position all items in the group or so many of them that it would be easier simply to name everything in the order that you need it.
 
