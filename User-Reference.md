@@ -532,8 +532,8 @@ var = ds['my_var']
 Or iterate over a datasets’s variables:
 
 ```python
-for label, var in ds.items():
-    print(var.name)
+for name, var in ds.items():
+    print(var.id)
 ```
 
 #### Subvariables
