@@ -59,7 +59,7 @@ ds.change_editor(user='me@mycompany.com')
 
 #### `edit`
 
-Becoming the editor will allow you to edit the datset `name` and `description`:
+Becoming the editor will allow you to edit the dataset `name` and `description`:
 
 ```python
 ds.edit(name='Brand Tracker', description='Waves 1-50')
