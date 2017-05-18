@@ -57,6 +57,14 @@ Or set yourself as the editor by calling:
 ds.change_editor(user='me@mycompany.com')
 ```
 
+#### `edit`
+
+Becoming the editor will allow you to edit the datset `name` and `description`:
+
+```python
+ds.edit(name='Brand Tracker', description='Waves 1-50')
+```
+
 #### `editor`
 
 You can also check who the current editor is:
