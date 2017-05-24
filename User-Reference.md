@@ -526,6 +526,20 @@ comb = ds.combine_categories(
 
 A new variable created using `combine_categories` inherits the type of its parent, either `categorical` or `multiple_response`. This is because the same categories from the parent cannot be references more than once in the `map`, which means that defining overlapping combinations of responses in your `map` not allowed.
 
+#### `create_numeric`
+
+A new numeric variable can be created using a `derivation` expression.
+
+```python
+ds.create_numeric(
+    alias='monthly_rent',
+    name='Monthly rent',
+    description='Rent paid per month',
+    notes='All UK adults',
+    derivation='(weekly_rent * 52) / 12'
+)
+```
+
 #### 'copy_variable'
 
 This method adds a copy of an existing variable to the dataset. In the following example a copy of `genage5` is created:
