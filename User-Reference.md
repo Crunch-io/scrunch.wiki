@@ -540,7 +540,7 @@ ds.create_numeric(
 )
 ```
 
-#### 'copy_variable'
+#### `copy_variable`
 
 This method adds a copy of an existing variable to the dataset. In the following example a copy of `genage5` is created:
 
