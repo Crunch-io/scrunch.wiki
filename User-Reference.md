@@ -62,7 +62,22 @@ ds.change_editor(user='me@mycompany.com')
 Becoming the editor will allow you to edit the dataset `name` and `description`:
 
 ```python
-ds.edit(name='Brand Tracker', description='Waves 1-50')
+ds.edit(name='Brand Tracker', description='Waves 1-50', notes='Results current as of 24 Nov 2016')
+```
+
+#### `add_user`, `edit_user`, `remove_user`
+
+You can also add new users (with editor or viewer privileges), edit the privileges of existing user or remove an existing user's access to the dataset completely:
+
+```python
+# add a new user with editor privileges
+ds.add_user(email, edit=True)
+
+# change an existing user's privileges to viewer
+ds.edit_user(email, edit=False)
+
+# remove an existing user
+ds.remove_user(email)
 ```
 
 #### `editor`
