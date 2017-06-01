@@ -792,24 +792,27 @@ SPSS export:
 ds.export(path='/Downloads/ds.sav', format='spss')
 ```
 
-#### `filter`, `variables`, `hidden`
+#### `filter`, `variables`, `hidden`, `timeout`
 
-The export can also be refined in a number of ways. `filter` provides the ability to export a subset of rows and `variables` allows a subselection of variables. `hidden=True` allows you to export variables that are currently hidden (variable attribute `discarded=True`).
+The export can also be refined in a number of ways. `filter` provides the ability to export a subset of rows and `variables` allows a subselection of variables. `hidden=True` allows you to export variables that are currently hidden (variable attribute `discarded=True`). `timeout` allows you to specify the number of seconds that should be allowed for the export to complete. If the export doesn't complete in that time a `TaskProgressTimeoutError` will be raised. The default `timeout` is `None`, which means the export will never time out.
 
 ```python
 ds.export(
     path='/Dowloads/ds.csv',
     filter='var1 == 4',
     variables=['var1, var2'],
-    hidden=True
+    hidden=True,
+    timeout=60
 )
 ```
 
 `filter` may be a logical expression or an actual dataset `Filter` referenced as per `ds.filters["myfilter"]`.
 
-`variables` is a list of variable `alias`, `id` or objects.
+`variables` is a list of variable of `alias`, `id` or variable objects.
 
 When `variables` is given `hidden` is ignored.
+
+`timeout` is either `None` (by default) or an `int` representing the number of seconds before timeout.
 
 #### `options`
 
