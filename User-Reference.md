@@ -692,9 +692,12 @@ ds.order['|Parent group|Child group']
 
 #### `create_group`
 
-To create a new group at the top level of the accordion, create it on the root group. When you create a group you must also provide a list of variable aliases that should be moved into the group.
+You can either create an empty group or you can provide a list of variable aliases that should be moved into the group at the time of its creation.
+
+To create a new group at the top level of the accordion, create it on the root group. 
 
 ```python
+ds.order['|'].create_group(name='Unused variables')
 ds.order['|'].create_group(name='Demographics', alias=['gender', 'region'])
 ```
 
