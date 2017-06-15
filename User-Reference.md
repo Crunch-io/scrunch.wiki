@@ -761,6 +761,8 @@ Move a variable:
 # move a variable
 ds['age'].move(path='|')
 ds['age'].move(path='|', position=0)
+ds['age'].move(path='|', before='region)
+ds['age'].move(path='|', after='gender')
 ```
 
 Of course, when you move a group everything inside the group moves with it.
