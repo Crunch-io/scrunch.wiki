@@ -694,11 +694,14 @@ ds.order['|Parent group|Child group']
 
 You can either create an empty group or you can provide a list of variable aliases that should be moved into the group at the time of its creation.
 
-To create a new group at the top level of the accordion, create it on the root group. 
+To create a new group at the top level of the accordion, create it on the root group. You can also choose the specific position that the group will be created at either by providing a 0-indexed `position` or by naming a variable or group that it should be placed `before` or `after`.
 
 ```python
 ds.order['|'].create_group(name='Unused variables')
 ds.order['|'].create_group(name='Demographics', alias=['gender', 'region'])
+ds.order['|'].create_group(name='Unused variables', position=0)
+ds.order['|'].create_group(name='Unused variables', before='System variables')
+ds.order['|'].create_group(name='Unused variables', after='Demographics')
 ```
 
 #### `rename`
@@ -746,13 +749,15 @@ ds.order['|'].insert(alias=['religion', 'ethnicity'], after='gender')
 
 #### `move`
 
-Groups (besides the root group) and variables can be moved around within the order directly by specifying the path where they should end up. In both cases the `move` method is the same. When either a group or variable is moved to a new postion in the order the default will be for it to be appended at the end of the target group (equivalent to `position=-1`), however any other position can be given instead by providing a `0`-based index.
+Groups (besides the root group) and variables can be moved around within the order directly by specifying the path where they should end up. In both cases the `move` method is the same. When either a group or variable is moved to a new postion in the order the default will be for it to be appended at the end of the target group (equivalent to `position=-1`), however any other position can be given instead by providing a `0`-based index. It's also possible to move the group to a position relative to another group or variable by naming it using `before` or `after`.
 
 Move a group:
 
 ```ptyhon
 ds.order['|System|Timing'].move(path='|Excluded')
 ds.order['|System|Timing'].move(path='|Excluded', position=2)
+ds.order['|System|Timing'].move(path='|Excluded', before='System')
+ds.order['|System|Timing'].move(path='|Excluded', after='Demographics')
 ```
 
 Move a variable:
