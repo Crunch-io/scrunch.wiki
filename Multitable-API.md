@@ -112,15 +112,10 @@ mt.edit(name='My_Benchmark', template=['bin(age)'], is_public=True)
 ### Deleting a Multitable object
 
 There are two ways of deleting a `Multitable` object:
-1. Using its `delete` method:
+1. Using its `delete` method or its alias remove():
 ```python
 mt = ds.multitables['Benchmark']
 mt.delete()
-```
-
-2. Using python's `del` operator on the `Dataset.multitables` property:
-```python
-del ds.multitables['Benchmark']
 ```
 
 ### Tab books
@@ -129,6 +124,14 @@ Tab books contain a set of variables in the dataset crosstabbed with a given mul
 
 In this regard, the `Multitable` class provides the `export` method, which receives a path in the filesystem where the exported tab book for the current multitable will be saved. The `format` argument can be either `'xlsx'` (default) or `'json'`.
 
+Parameters:
+http://docs.crunch.io/#post-body-parameters.
+        :path: Local Filesystem path to save the file to
+        :filter: Name of Filter instance of a Dataset's filter
+        :where: list of variables to include; ['varA', 'varB']
+        :options: Display options as python dictionary
+        :weight: Name of the weight_variable existing in the Dataset
+
 Examples of usage:
 
 ```python
@@ -136,6 +139,15 @@ mt = ds.multitables['Benchmark']
 mt.export(path='/home/User/Benchmark.xlsx')
 ```
 
+Or a more detailed export:
+
+```python
+resp = mt.export(path='/home/User/Benchmark.xlsx', format='xlsx',
+    filter=ds.filters['männlich'], where=['languagepreference', 'religion'], 
+    weight='sample_weight')
+```
+
+# NOTE: json format endpoint is not working in crunch at the moment, ignore this for now
 ```python
 mt = ds.multitables['Benchmark']
 mt.export(path='/home/User/Benchmark.json', format='json')
@@ -145,15 +157,11 @@ By default, the `export` method selects **all variables** in the dataset to be c
 
 ```python
 mt = ds.multitables['Benchmark']
-mt.export(path='/home/User/Benchmark.xlsx', select=('age', 'gender', 'race'))
+mt.export(path='/home/User/Benchmark.xlsx', where=['age', 'gender', 'race'])
 ```
 
-Additionally, the `export` method supports the following optional arguments:
-- `filter`: the id of a Filter entity to apply to the tab book.
-- `weight`: the `alias` of the variable to use as weight for the tab book generation; if the weight is omitted, the currently selected weight is used. If `None` is provided, then the tab book generation will be unweighted.
-- `options`: additional options for the tab book generation, using the format defined in http://docs.crunch.io/#post-body-parameters.
-
 ### Multitable as a Pandas DataFrame
+## NOT IMPLEMENTED
 
 The `Multitable` class provides the `dataframe` method, which returns the multitable as a Pandas `DataFrame` object:
 
