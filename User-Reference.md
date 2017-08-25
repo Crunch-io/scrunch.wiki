@@ -37,6 +37,42 @@ Sometimes datasets will belong to a project. In this case we need to pass the pr
 ds = get_dataset("Dataset X", project="Project Y")
 ```
 
+## Get a project
+
+When we get a project the existing connection is used (see above).
+
+#### `get_project`
+
+Getting a project as simple as:
+
+```python
+pr = get_project("Project X")
+```
+
+#### `create_group`
+
+You can create a subfolder in the project by using `create_group`:
+
+```python
+pr.create_group("Subfolder X")
+```
+
+#### `rename`
+
+You can rename an existing subfolder using `rename`:
+
+```python
+pr.rename("Subfolder Y")
+```
+
+#### `append`
+
+You can add dataset/s from the parent project to a subfolder by using `append` and passing a list of dataset `id`s to `alias`. Note that even if you're only appending one dataset the `id` must still be given in a list.
+
+```python
+pr.append(alias=[id1, id2])
+```
+
 ## Editorship / ownership
 
 One crucial step when manipulating a dataset is that you need to be the dataset's current editor. There are two ways to achieve this.
