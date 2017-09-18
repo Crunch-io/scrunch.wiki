@@ -422,13 +422,53 @@ ds.filters['myfilter'].edit(
 )
 ```
 
-## Joining datasets
+## Compare, Append & Join datasets
 
-It's possible to join to dataset by a common variable.
+It's possible to append cases from one dataset to another, or to join variables from one dataset onto another by matching a unique key in each. However, both of these operations rely on the datasets involved sharing the same metadata in order to avoid conflicts. To discover such conflicts ahead of time it's useful to compare them first.
+
+Let's use the following datasets in our examples:
+
+```python
+ds1 = get_dataset('Dataset X')
+ds2 = get_dataset('Dataset Y')
+```
+
+#### `compare_dataset`
+
+Compare the metadata between the two datasets first with the following:
+
+```python
+ds1.compare_dataset(ds2)
+```
+
+This will return for you details of any discovered conflicts that may cause problems in a `join` or `append` operation. If any such conflicts are found you will need to use what is returned by `compare_dataset` to manually resolve those conflicts before continuing on to join or append them.
+
+#### `append_dataset`
+
+Use the `append_dataset` method to append rows from one dataset onto another.
+
+```python
+ds1.append(
+    dataset, 
+    filter="Wave in [3, 4, 5]", 
+    variables=None,
+    autorollback=True
+)
+```
+
+`dataset` is the dataset instance to append from.
+
+`filter` is a logical expression for filtering rows to be appended from the incoming dataset.
+
+`variables` a list of variable names to append data onto from the incoming dataset.
+
+`autorollback` if `True` and the operation fails, the dataset will be roll back to its pre-append state automatically.
+
+These last 3 arguments are optional.
 
 #### `join`
 
-To do so we make use of the `join` method.
+Use the `join` method to join variables from one dataset onto another by matching on a unique key.
 
 ```python
 ds1 = get_dataset('Dataset X')
@@ -449,35 +489,6 @@ ds1.join(
 `filter` is a logical expression for filtering rows in the join operation.
 
 `wait` indicates that the method should wait for Crunch to finish the join or return a URL with the progress indicator.
-
-These last 3 arguments are optional.
-## Appending datasets
-
-It's possible to join to append the cases from one dataset onto another.
-
-#### `append_dataset`
-
-To do so we make use of the `append_dataset` method.
-
-```python
-ds1 = get_dataset('Dataset X')
-ds2 = get_dataset('Dataset Y')
-
-ds1.append(
-    dataset, 
-    filter="Wave in [3, 4, 5]", 
-    variables=None,
-    autorollback=True
-)
-```
-
-`dataset` is the dataset instance to append from.
-
-`filter` is a logical expression for filtering rows to be appended from the incoming dataset.
-
-`variables` a list of variable names to append data onto from the incoming dataset.
-
-`autorollback` if `True` and the operation fails, the dataset will be roll back to its pre-append state automatically.
 
 These last 3 arguments are optional.
 
