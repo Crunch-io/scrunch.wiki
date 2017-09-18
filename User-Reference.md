@@ -451,6 +451,35 @@ ds1.join(
 `wait` indicates that the method should wait for Crunch to finish the join or return a URL with the progress indicator.
 
 These last 3 arguments are optional.
+## Appending datasets
+
+It's possible to join to append the cases from one dataset onto another.
+
+#### `append_dataset`
+
+To do so we make use of the `append_dataset` method.
+
+```python
+ds1 = get_dataset('Dataset X')
+ds2 = get_dataset('Dataset Y')
+
+ds1.append(
+    dataset, 
+    filter="Wave in [3, 4, 5]", 
+    variables=None,
+    autorollback=True
+)
+```
+
+`dataset` is the dataset instance to append from.
+
+`filter` is a logical expression for filtering rows to be appended from the incoming dataset.
+
+`variables` a list of variable names to append data onto from the incoming dataset.
+
+`autorollback` if `True` and the operation fails, the dataset will be roll back to its pre-append state automatically.
+
+These last 3 arguments are optional.
 
 ## Access and mutate variables
 
