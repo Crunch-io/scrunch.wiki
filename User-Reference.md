@@ -424,7 +424,7 @@ ds.filters['myfilter'].edit(
 
 ## Compare, Append & Join datasets
 
-It's possible to append cases from one dataset to another, or to join variables from one dataset onto another by matching a unique key in each. However, both of these operations rely on the datasets involved sharing the same metadata in order to avoid conflicts. To discover such conflicts ahead of time it's useful to compare them first.
+It's possible to append cases from one dataset onto another. It's also possible to join variables from one dataset onto another by matching a unique key in each. However, both of these operations rely on the datasets involved sharing the same metadata in order to avoid conflicts. To discover such conflicts ahead of time it's useful to compare them first.
 
 Let's use the following datasets in our examples:
 
@@ -441,7 +441,7 @@ Compare the metadata between the two datasets first with the following:
 ds1.compare_dataset(ds2)
 ```
 
-This will return for you details of any discovered conflicts that may cause problems in a `join` or `append` operation. If any such conflicts are found you will need to use what is returned by `compare_dataset` to manually resolve those conflicts before continuing on to join or append them.
+This will return for you details of any discovered conflicts that may cause problems in a `append_dataset` or `join` operation. If any such conflicts are found you will need to use what is returned by `compare_dataset` to manually resolve those conflicts before continuing on to join or append them.
 
 #### `append_dataset`
 
@@ -471,9 +471,6 @@ These last 3 arguments are optional.
 Use the `join` method to join variables from one dataset onto another by matching on a unique key.
 
 ```python
-ds1 = get_dataset('Dataset X')
-ds2 = get_dataset('Dataset Y')
-
 ds1.join(
     left_var='uid',
     right_ds=ds2,
