@@ -696,7 +696,7 @@ Additionally, the variable has a `set_missing_rules` method which can be used to
 >>> rules = {'none': -8, 'unknown': -9}
 ... var.set_missing_rules(rules)
 ... var.missing_rules
-{'none': -8, 'unknown': -9}
+{u'none': -8, u'unknown': -9}
 
 >>> var.missing_rules.clear()
 >>> var.missing_rules
