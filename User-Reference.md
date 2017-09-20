@@ -701,6 +701,7 @@ Additionally, the variable has a `set_missing_rules` method which can be used to
 >>> var.missing_rules.clear()
 >>> var.missing_rules
 {}
+```
 
 ## Managing categories
 
