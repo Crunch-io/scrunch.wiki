@@ -671,7 +671,7 @@ subvar.edit(name='new name')
 
 It's possible to set the missing rules for a variable by using it's `missing_rules` attribute, which behaves like a `dict`.
 
-Additionally, the variable has a `set_missing_rules` method which can be used to set multiple rules at once (or none) by passing a `dict`. Note that using `set_missing_rules` will replace any rules that may have already existed, as illustrated below.
+Additionally, the variable has a `set_missing_rules` method which can be used to set multiple rules at once (or none) by passing a `dict`. Note that using `set_missing_rules` will fully replace any rules that already sit on the variable.
 
 ```python
 >>> var.missing_rules
