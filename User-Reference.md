@@ -619,7 +619,7 @@ It's possible to set the missing rules for a `numeric`, `text` or `date` variabl
 
 Additionally, the variable has a `set_missing_rules` method which can be used to set multiple rules at once (or none) by passing a `dict`. Note that using `set_missing_rules` will fully replace any rules that already sit on the variable.
 
-Remember that missing rules for `categorical` variables are handled directly on by their `categories`.
+Remember that missing rules for `categorical` variables are handled directly by their `categories`.
 
 ```python
 >>> var.missing_rules
