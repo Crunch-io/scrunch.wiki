@@ -673,7 +673,7 @@ var.integrate()
 
 #### `cast_summary`, `cast`
 
-It's possible to cast a variable from one type to another. As a convenience it may be useful to preview the result of doing this beforehand, that is what `cast_summary` is for. For example, to see a summary of an intended `numeric` version of a given `categorical` variable is:
+It's possible to cast a variable from one type to another. It may be useful to preview the result of doing this beforehand, which is what `cast_summary` is for. For example, to see the summary of a `numeric` version of a given `categorical` variable (without actually *creating* the numeric version):
 
 ```python
 summary = ds.cast_summary(var_categorical.alias, 'numeric')
