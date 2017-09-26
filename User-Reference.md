@@ -625,6 +625,14 @@ new_var = ds.copy_variable(
 )
 ```
 
+#### `integrate`
+
+It's possible to convert a derived variable to a non-derived variable. This is known as "integrating" the derived variable and it cannot be undone.
+
+```python
+var.integrate()
+```
+
 ## Variable navigation/iteration
 
 Dataset variables behave as a Python dictionary in the sense of a Dataset being the structure and variables the elements or keys of the dictionary. Since dictionaries are referenced by key in this case the key is a variable `label` and a value is an instance of the class Variable.
@@ -667,6 +675,7 @@ Subvariables support the `edit` method as `Variables` do, for example:
 ```python
 subvar.edit(name='new name')
 ```
+
 #### Missing rules
 
 It's possible to set the missing rules for a variable by using it's `missing_rules` attribute, which behaves like a `dict`.
