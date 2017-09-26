@@ -613,6 +613,44 @@ ds.create_numeric(
 )
 ```
 
+#### `missing_rules`
+
+It's possible to set the missing rules for a `numeric`, `text` or `date` variable by using it's `missing_rules` attribute, which behaves like a `dict`.
+
+Additionally, the variable has a `set_missing_rules` method which can be used to set multiple rules at once (or none) by passing a `dict`. Note that using `set_missing_rules` will fully replace any rules that already sit on the variable.
+
+Remember that missing rules for `categorical` variables are handled directly on by their `categories`.
+
+```python
+>>> var.missing_rules
+{}
+
+>>> var.missing_rules['invalid'] = -1
+... var.missing_rules
+{u'invalid': -1}
+
+>>> var.missing_rules['NA'] = -2
+... var.missing_rules
+{u'invalid': -1, u'NA': -2}
+
+>>> var.missing_rules['NA'] = -9
+... var.missing_rules
+{u'invalid': -1, u'NA': -9}
+
+>>> del var.missing_rules['NA']
+... var.missing_rules
+{u'invalid': -1}
+
+>>> rules = {'none': -8, 'unknown': -9}
+... var.set_missing_rules(rules)
+... var.missing_rules
+{u'none': -8, u'unknown': -9}
+
+>>> var.missing_rules.clear()
+>>> var.missing_rules
+{}
+```
+
 #### `copy_variable`
 
 This method adds a copy of an existing variable to the dataset. In the following example a copy of `genage5` is created:
@@ -690,42 +728,6 @@ Subvariables support the `edit` method as `Variables` do, for example:
 
 ```python
 subvar.edit(name='new name')
-```
-
-#### Missing rules
-
-It's possible to set the missing rules for a variable by using it's `missing_rules` attribute, which behaves like a `dict`.
-
-Additionally, the variable has a `set_missing_rules` method which can be used to set multiple rules at once (or none) by passing a `dict`. Note that using `set_missing_rules` will fully replace any rules that already sit on the variable.
-
-```python
->>> var.missing_rules
-{}
-
->>> var.missing_rules['invalid'] = -1
-... var.missing_rules
-{u'invalid': -1}
-
->>> var.missing_rules['NA'] = -2
-... var.missing_rules
-{u'invalid': -1, u'NA': -2}
-
->>> var.missing_rules['NA'] = -9
-... var.missing_rules
-{u'invalid': -1, u'NA': -9}
-
->>> del var.missing_rules['NA']
-... var.missing_rules
-{u'invalid': -1}
-
->>> rules = {'none': -8, 'unknown': -9}
-... var.set_missing_rules(rules)
-... var.missing_rules
-{u'none': -8, u'unknown': -9}
-
->>> var.missing_rules.clear()
->>> var.missing_rules
-{}
 ```
 
 ## Managing categories
