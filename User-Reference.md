@@ -633,6 +633,22 @@ It's possible to convert a derived variable to a non-derived variable. This is k
 var.integrate()
 ```
 
+#### `cast_summary`, `cast`
+
+It's possible to cast a variable from one type to another. As a convenience it may be useful to preview the result of doing this beforehand, that is what `cast_summary` is for. For example, to see a summary of an intended `numeric` version of a given `categorical` variable is:
+
+```python
+summary = ds.cast_summary(var_categorical.alias, 'numeric')
+```
+
+If you're happy with the result then you can add a new version of the source variable to the dataset using `cast`:
+
+```python
+var_numeric = ds.cast(var_categorical.alias, 'numeric')
+```
+
+After doing this both the original typed variable and the newly cast version of it will exist. If you no longer need the original you should `hide` it.
+
 ## Variable navigation/iteration
 
 Dataset variables behave as a Python dictionary in the sense of a Dataset being the structure and variables the elements or keys of the dictionary. Since dictionaries are referenced by key in this case the key is a variable `label` and a value is an instance of the class Variable.
