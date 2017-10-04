@@ -17,7 +17,7 @@ As is expected, using an invalid name on the `multitables` property raises a `Ke
 
 ## Creating new multitables
 
-`Dataset` objects provide a `create_multitable` method that allows creating new multitable entities within a crunch dataset. Here are some examples:
+`Dataset` objects provide a `create_multitable` method that allows creating new multitable entities within a crunch dataset. Note that numeric variables can be included, either by their alias alone (in which case unique values from the data will be categorized into their own columns) or they can be automatically grouped into bins using the `bin` function as is shown. Here are some examples:
 
 ```python
 new_mt = ds.create_multitable(
