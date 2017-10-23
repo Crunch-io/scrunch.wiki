@@ -97,6 +97,15 @@ ds.change_editor(user='me@mycompany.com')
 
 Becoming the editor will allow you to edit the dataset `name` and `description`:
 
+#### `add_user`
+
+You can add additional users to the dataset either as viewers or editors:
+
+```python
+ds.add_user(email, editor=False) # Add a user as a viewer
+ds.add_user([email_1, email_2], editor=True) # Add multiple users as editors.
+```
+
 ```python
 ds.edit(name='Brand Tracker', description='Waves 1-50', notes='Results current as of 24 Nov 2016')
 ```
