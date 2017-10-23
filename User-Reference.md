@@ -109,6 +109,9 @@ You can also add new users (with editor or viewer privileges), edit the privileg
 # add a new user with editor privileges
 ds.add_user(email, edit=True)
 
+# add multiple new users with a list
+ds.add_user([email_1, email_2], edit=True)
+
 # change an existing user's privileges to viewer
 ds.edit_user(email, edit=False)
 
