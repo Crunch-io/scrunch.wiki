@@ -688,6 +688,8 @@ If you're happy with the result then you can add a new version of the source var
 var_numeric = ds.cast(var_categorical.alias, 'numeric')
 ```
 
+**NOTE:** If you want to `cast` a `categorical` to a `numeric` you **must** provide `numeric_values` for the categories that you want to be `cast`. Any categories without a `numeric_value` will be missing in your new `numeric`.
+
 After doing this both the original typed variable and the newly cast version of it will exist. If you no longer need the original you should `hide` it.
 
 ## Variable navigation/iteration
