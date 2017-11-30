@@ -517,6 +517,58 @@ ds['var'].hide()
 ds['var'].unhide()
 ```
 
+## Material variables
+
+
+#### `create_variable`
+
+This dataset method adds a new material (non-derived) variable by uploading a list of values that will be used to populate it immedately.
+
+For example:
+
+```python
+new_var = ds.create_variable(
+	var_type='categorical',
+    alias='football_clubs',
+    name='Football clubs',
+    description='Which football club do you follow?',
+    categories=[
+		{'name': 'ManU', 'id': 1, 'numeric_value': 1, 'missing': False},
+		{'name': 'Chelsea', 'id': 2, 'numeric_value': 2, 'missing': False},
+		{'name': 'Totthenham', 'id': 3, 'numeric_value': 3, 'missing': False}
+	],
+    values = [2,1,3,1,2,2,3]
+)
+```
+
+Supported `var_type`s: `text`, `numeric`, `categorical`, `datetime`, `multiple_response` or `categorical_array`.
+
+`alias`, `name`, `description` and `notes` will be inherited by the new variable directly.
+
+When `var_type` is `categorical` to `categorical_array`, `categories` must be given. `categories` is a list in the form given in the above example. 
+
+When `var_type` is `multiple_response` or `categorical_array`, `subvariables` must be given. `subvariables` is a list in the form:
+
+```python
+new_var = ds.create_variable(
+    var_type='multiple_response',
+    alias='football_clubs',
+    name='Football clubs',
+    description='Which football clubs are you aware of?',
+    categories=[
+        {'name': 'Not selected', 'id': 2, 'numeric_value': 2, 'missing': False},
+        {'name': 'Selected', 'id': 1, 'numeric_value': 1, 'missing': False}
+    ],
+    subvariables=[
+        {'name': 'ManU', 'alias': 'ManU', 'id': 1},
+        {'name': 'Chelsea', 'alias': 'Chelsea', 'id': 2}
+    ],
+    values=zip(values_ManU, values_Chelsea)
+)
+```
+
+Note that the shape of the `values` given to a new `multiple_response` or `categorical_array` is a list of lists. More specifically, it's a list of row values rather than a list of column values. Use the `zip` function, as demonstrated in the above example, to reshape column-values to row-values if needed.
+
 ## Derived variables
 
 Scrunch provides a number of ways to add derived variables to a dataset.
