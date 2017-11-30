@@ -528,7 +528,7 @@ For example:
 
 ```python
 new_var = ds.create_variable(
-	var_type='categorical',
+    var_type='categorical',
     alias='football_clubs',
     name='Football clubs',
     description='Which football club do you follow?',
