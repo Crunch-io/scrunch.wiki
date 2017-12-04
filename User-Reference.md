@@ -545,7 +545,7 @@ Supported `var_type`s: `text`, `numeric`, `categorical`, `datetime`, `multiple_r
 
 `alias`, `name`, `description` and `notes` will be inherited by the new variable directly.
 
-When `var_type` is `categorical` to `categorical_array`, `categories` must be given. `categories` is a list in the form given in the above example. 
+When `var_type` is `categorical` or `categorical_array`, `categories` must be given. `categories` is a list in the form given in the above example. 
 
 When `var_type` is `multiple_response` or `categorical_array`, `subvariables` must be given. `subvariables` is a list in the form:
 
