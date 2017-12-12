@@ -569,6 +569,37 @@ new_var = ds.create_variable(
 
 Note that the shape of the `values` given to a new `multiple_response` or `categorical_array` is a list of lists. More specifically, it's a list of row values rather than a list of column values. Use the `zip` function, as demonstrated in the above example, to reshape column-values to row-values if needed.
 
+#### `move_to_categorical_array`
+
+It's possible to move an existing group of `categorical` variables into a new `categorical_array` using `move_to_categorical_array`. This will result in the creation of a new _non-derived/material_ `categorical_array`. If you need to create a new _derived_ `categorical_array` you will need to use `bind_categorical_array` instead.
+
+```python
+ds.move_to_categorical_array(
+    alias="",
+	name="",
+    description="",
+    notes="",
+    subvariables=[
+    	{"id": 1, "alias": cat1_alias},
+    	{"id": 2, "alias": cat2_alias},
+    	{"id": 3, "alias": cat3_alias}
+    ]
+)
+```
+
+#### `unbind`
+
+It's possible to "unbind" some or all of the subvaraibles in a _non-derived/material_ `categorical_array` using `unbind`.
+
+```python
+my_array = ds[alias]
+my_array.unbind(
+	subvariables=[subvar1_alias, subvar2_alias, subvar3_alias]
+)
+```
+
+This will result in those subvariables independent `categorical` variables on the dataset. 
+
 ## Derived variables
 
 Scrunch provides a number of ways to add derived variables to a dataset.
@@ -653,6 +684,24 @@ comb = ds.combine_categories(
 `missing` indicates which categories, if any, should be set to `missing` for aggregation purposes.
 
 A new variable created using `combine_categories` inherits the type of its parent, either `categorical` or `multiple_response`. This is because the same categories from the parent cannot be references more than once in the `map`, which means that defining overlapping combinations of responses in your `map` not allowed.
+
+#### `bind_categorical_array`
+
+It's possible to "bind" a group of `categorical` variables into a new `categorical_array` using `bind_categorical_array`. This will result in the creation of a new _derived_ `categorical_array`. You should `integrate` the result if you later need to make non-derived edits to it, or alternatively use the method `move_to_categorical_array` for creating a new _non-derived/material_ `categorical_array`.
+
+```python
+ds.bind_categorical_array(
+    alias="",
+	name="",
+    description="",
+    notes="",
+    subvariables=[
+    	{"id": 1, "alias": cat1_alias},
+    	{"id": 2, "alias": cat2_alias},
+    	{"id": 3, "alias": cat3_alias}
+    ]
+)
+```
 
 #### `create_numeric`
 
