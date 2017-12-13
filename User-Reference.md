@@ -589,16 +589,14 @@ ds.move_to_categorical_array(
 
 #### `unbind`
 
-It's possible to "unbind" some or all of the subvaraibles in a _non-derived/material_ `categorical_array` using `unbind`.
+It's possible to "unbind" all (and only all) of the subvaraibles in a _non-derived/material_ `categorical_array` using `unbind`.
 
 ```python
 my_array = ds[alias]
-my_array.unbind(
-	subvariables=[subvar1_alias, subvar2_alias, subvar3_alias]
-)
+my_array.unbind()
 ```
 
-This will result in those subvariables independent `categorical` variables on the dataset. 
+This will result all of the subvariables in the targeted array becoming independent `categorical` variables on the dataset. 
 
 ## Derived variables
 
