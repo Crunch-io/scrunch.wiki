@@ -547,6 +547,8 @@ Supported `var_type`s: `text`, `numeric`, `categorical`, `datetime`, `multiple_r
 
 When `var_type` is `categorical` or `categorical_array`, `categories` must be given. `categories` is a list in the form given in the above example. 
 
+When `var_type` is `multiple_response` the `categories` given must indicated a boolean value for `selected` as per the below example. This is what differentiates a `multiple_response` from a `categorical_array`.
+
 When `var_type` is `multiple_response` or `categorical_array`, `subvariables` must be given. `subvariables` is a list in the form:
 
 ```python
@@ -556,8 +558,8 @@ new_var = ds.create_variable(
     name='Football clubs',
     description='Which football clubs are you aware of?',
     categories=[
-        {'name': 'Not selected', 'id': 2, 'numeric_value': 2, 'missing': False},
-        {'name': 'Selected', 'id': 1, 'numeric_value': 1, 'missing': False}
+        {'name': 'Not selected', 'id': 2, 'numeric_value': 2, 'missing': False, "selected": False},
+        {'name': 'Selected', 'id': 1, 'numeric_value': 1, 'missing': False, "selected": True}
     ],
     subvariables=[
         {'name': 'ManU', 'alias': 'ManU', 'id': 1},
