@@ -558,8 +558,8 @@ new_var = ds.create_variable(
     name='Football clubs',
     description='Which football clubs are you aware of?',
     categories=[
-        {'name': 'Not selected', 'id': 2, 'numeric_value': 2, 'missing': False, "selected": False},
-        {'name': 'Selected', 'id': 1, 'numeric_value': 1, 'missing': False, "selected": True}
+        {'name': 'Not selected', 'id': 2, 'missing': False, "selected": False},
+        {'name': 'Selected', 'id': 1, 'missing': False, "selected": True}
     ],
     subvariables=[
         {'name': 'ManU', 'alias': 'ManU', 'id': 1},
