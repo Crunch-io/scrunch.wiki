@@ -577,9 +577,9 @@ It's possible to move an existing group of `categorical` variables into a new `c
 
 ```python
 ds.move_to_categorical_array(
-    alias="",
-	name="",
-    description="",
+    alias="my_array",
+    name="My array",
+    description="This is my array",
     notes="",
     subvariables=[cat1_alias, cat2_alias, cat3_alias]
 )
@@ -687,9 +687,9 @@ It's possible to "bind" a group of `categorical` variables into a new `categoric
 
 ```python
 ds.bind_categorical_array(
-    alias="",
-	name="",
-    description="",
+    alias="my_array",
+    name="My array",
+    description="This is my array",
     notes="",
     subvariables=[
     	{"id": 1, "alias": cat1_alias},
