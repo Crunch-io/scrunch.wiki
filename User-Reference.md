@@ -581,11 +581,7 @@ ds.move_to_categorical_array(
 	name="",
     description="",
     notes="",
-    subvariables=[
-    	{"id": 1, "alias": cat1_alias},
-    	{"id": 2, "alias": cat2_alias},
-    	{"id": 3, "alias": cat3_alias}
-    ]
+    subvariables=[cat1_alias, cat2_alias, cat3_alias]
 )
 ```
 
