@@ -175,6 +175,15 @@ ds.change_settings(viewers_can_export=False, viewers_can_change_weight=True)
 
 The rest of the settings are currently read-only. Trying to change invalid or read-only settings raises a `ValueError` exception.
 
+#### `weights`
+
+The list of known weight variables can be accessed with the following code:
+
+```python
+>>> ds.weights
+[u'weight', u'Weight-age-nets']
+```
+
 ## Savepoints
 
 Savepoints works as snapshots of the current state of the dataset. You can return to a savepoint later to undo whatever has been done to the dataset in the meantime.
