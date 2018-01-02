@@ -1028,6 +1028,63 @@ Since the contents of a group could be other groups or variables instructions fo
 ds.order['|'].reorder(items=['user_id', 'music', 'religion', 'hobbies', 'Account Group'])
 ds.order['|Account Group|User Information'].reorder(items=['gender', 'first_name', 'last_name'])
 ```
+## CrunchBoxes
+
+CrunchBoxes are snapshots of a dataset that can appear in a web page outside of the Crunch App. The data captured in a CrunchBox can be multidimensional in that it can show more than just one piece of data from the dataset (end users can interact with it to change the view they are looking at). After being created, CrunchBox data becomes static regardless of changes later made to its parent dataset. For example if new rows are appended to the parent dataset or its data is edited in some way those changes will not be expressed in a CrunchBox that was created before those changes. In order to take advantage of changes in the parent dataset the CrunchBox would need to be re-created.
+
+#### `create_crunchbox`
+
+Create a new CrunchBox by using the `create_crunchbox` method on the dataset:
+
+```python
+>>> cbox = s.create_crunchbox(
+...     title='Human friendly identifier',
+...     header='header information for the CrunchBox',
+...     footer='footer information for the CrunchBox',
+...     notes='Other information relevent for this CrunchBox',
+...     variables='list of variable aliases or `Variable` instances (if None, all will be included)',
+...     filters='list of filter names or Filter instances',
+...     force=False,
+...     min_base_size=None # min sample size to display values in graph,
+...     palette=None # dict of colors
+... )
+````
+
+The given `varaibles` will be available as either primary or secondary variables in the CrunchBox, meaning they can be used as either the main variable or as a comparison on the main variable in the CrunchBox.
+
+The given `filter` must be filters that already exist on the dataset - this is not a list of variable aliases.
+
+Further information on providing a custom `palette` can be found at [http://docs.crunch.io/](http://docs.crunch.io/endpoint-reference/endpoint-boxdata.html?highlight=palette#display-settings).
+
+`create_crunchbox` will return an instance of `scrunch.datasets.CrunchBox`, see below for further details.
+
+#### `crunchboxes`
+
+View the CrunchBoxes available on the dataset:
+
+```python
+>>> ds.crunchboxes
+[<CrunchBox: title='Human friendly identifier'; id='7e7e275378d8fdb63715c9053409c50e'>]
+```
+
+This list can also be indexed or iterated and each item is an instance of `scrunch.datasets.CrunchBox`, see below for further details.
+
+### `scrunch.datasets.CrunchBox`
+
+`CrunchBox` instances have the following attributes and methods:
+
+```python
+>>> cbox.widget_url # the widget url
+'https://s.crunch.io/widget/index.html#/ds/7e7e275378d8fdb63715c9053409c50e/'
+
+>>> cbox.url # the api url
+'https://app.crunch.io/api/datasets/4f2ebd029ff2414191537eff6037099f/boxdata/7e7e275378d8fdb63715c9053409c50e/'
+
+>>> cbox.iframe() # display the full iframe html code
+'<figure style="text-align:left;" class="content-list-component image">  <div style="padding-bottom: 12px">    <span style="font-size: 18px; color: #444444; line-height: 1;">Human friendly identifier</span>  </div></figure><iframe src="https://s.crunch.io/widget/index.html#/ds/7e7e275378d8fdb63715c9053409c50e/" width="600" height="480" style="border: 1px solid #d3d3d3;"></iframe>'
+
+>>> cbox.remove() # permanently delete the CrunchBox
+```
 
 ## Exporting datasets
 
