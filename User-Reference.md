@@ -769,8 +769,11 @@ new_var = ds.copy_variable(
     ds['genage5'],
     alias='genage5_copy',
     name='Copy of Gender/Age (5 groups)'
+    derived=True
 )
 ```
+
+A copied variable cannot be integrated after it exists (using `var.integrate()`). For that reason you need to decide at the time of its creation if it should be `derived` or not. If you want to leave this decision up to the underlying Crunch API then you can use `derived=None`. 
 
 #### `integrate`
 
