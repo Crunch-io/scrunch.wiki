@@ -773,7 +773,7 @@ new_var = ds.copy_variable(
 )
 ```
 
-A copied variable cannot be integrated after it exists (using `var.integrate()`). For that reason you need to decide at the time of its creation if it should be `derived` or not. If you want to leave this decision up to the underlying Crunch API then you can use `derived=None`. 
+A copied variable cannot be integrated after it exists (using `var.integrate()`). For that reason you need to decide at the time of its creation if it should be derived or not. However you can also choose to accept the derived status of the variable you're copying, whatever that is, by using `derived=None`. In that case your copy will be derived only if the source variable was derived.
 
 #### `integrate`
 
