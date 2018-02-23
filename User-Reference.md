@@ -408,12 +408,12 @@ In order to add a filter to a dataset:
 ds.add_filter(expr='age > 21 and race == 3', name='myfilter')
 ```
 
-#### `is_public`
+#### `public`
 
 The filter can be made public, meaning that all users of the dataset will be able to apply see and apply it if desired.
 
 ```python
-ds.add_filter(expr='age > 21 and race == 3', name='myfilter', is_public=True)
+ds.add_filter(expr='age > 21 and race == 3', name='myfilter', public=True)
 ```
 
 #### `edit`
@@ -430,7 +430,7 @@ In this way they are also editable:
 ds.filters['myfilter'].edit(
     name='18+'
     expression='age > 18 and race == 2',
-    is_public=False
+    public=False
 )
 ```
 
