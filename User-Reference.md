@@ -562,7 +562,6 @@ As you can see in the above example, `add_subtotal()` *returns* the edited versi
 `categories` is where you indicate which categories should be aggregated together into a new category-like element on the variable.
 
 `anchor` is where you indicate if the subtotal should appear at the `"top"` or `"bottom"` of the named categories.
-## Material variables
 
 #### `transformations`
 
@@ -595,6 +594,8 @@ To clear all headings/subtotal transformations on a variable use either of the a
 >>> var.transformations()
 []
 ```
+
+## Material variables
 
 #### `create_variable`
 
