@@ -564,6 +564,38 @@ As you can see in the above example, `add_subtotal()` *returns* the edited versi
 `anchor` is where you indicate if the subtotal should appear at the `"top"` or `"bottom"` of the named categories.
 ## Material variables
 
+#### `transformations`
+
+You can see what transformations exist on a variable (that has been returned by either `add_heading` or `add_subtotal`!):
+
+```python
+>>> var.transformations()
+[
+    {
+        u'function': u'subtotal', 
+        u'args': [1, 2, 3, 4], 
+        u'anchor': 'Top', 
+        u'name': u'Coke products'
+    }, 
+    {
+        u'function': u'subtotal', 
+        u'args': [5, 6, 7], 
+        u'anchor': 'Top', 
+        u'name': u'Sprite products'
+    }
+]
+```
+
+#### Clear headings/subtotals
+
+To clear all headings/subtotal transformations on a variable use either of the adding methods by passing `catetories=None`, for example:
+
+```python
+>>> var.add_heading(name="", categories=None)
+>>> var.transformations()
+[]
+```
+
 #### `create_variable`
 
 This dataset method adds a new material (non-derived) variable by uploading a list of values that will be used to populate it immedately.
