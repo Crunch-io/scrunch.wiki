@@ -525,9 +525,44 @@ The `discarded` attribute is actually edited using the dedicated helper methods 
 ds['var'].hide()
 ds['var'].unhide()
 ```
+## Headings and subtotals
 
+`categorical` variables can be decorated with headings and subtotals, which are special elements that can appear on top of, within or below the variable's categories.
+
+#### `add_heading`
+
+A heading is simply a piece of text. Add a heading with the following.
+
+```python
+var = var.add_heading(name='Coke products', categories=[1], anchor="top")
+var = var.add_heading(name='Sprite products', categories=[5], anchor="top")
+```
+
+As you can see in the above example, `add_heading()` *returns* the edited version of the variable. This is very important because if you need to continue working with the variable, including by adding additional headings or subtotals, you must at each step use the most recently returned version of the variable. Otherwise, you will only end up with the last heading or subtotal you added.
+
+`name` is the text that will be inserted at the indicated position.
+
+`categories` is where you indicate which category is the reference point for the `anchor`.
+
+`anchor` is where you indicate if the heading should appear at the `"top"` or `"bottom"` of the named category. 
+
+#### `add_subtotal`
+
+A subtotal is the auto-aggregation of a number of categories. Add a subtotal with the following.
+
+```python
+var = var.add_heading(name='Coke products', categories=[1,2,3,4], anchor="top")
+var = var.add_heading(name='Sprite products', categories=[5,6,7], anchor="top")
+```
+
+As you can see in the above example, `add_subtotal()` *returns* the edited version of the variable. This is very important because if you need to continue working with the variable, including by adding additional headings or subtotals, you must at each step use the most recently returned version of the variable. Otherwise, you will only end up with the last heading or subtotal you added.
+
+`name` is the text that will be inserted at the indicated position.
+
+`categories` is where you indicate which categories should be aggregated together into a new category-like element on the variable.
+
+`anchor` is where you indicate if the subtotal should appear at the `"top"` or `"bottom"` of the named categories.
 ## Material variables
-
 
 #### `create_variable`
 
