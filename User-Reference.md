@@ -534,8 +534,8 @@ ds['var'].unhide()
 A heading is simply a piece of text. Add a heading with the following.
 
 ```python
-var = var.add_heading(name='Coke products', categories=[1], anchor="top")
-var = var.add_heading(name='Sprite products', categories=[5], anchor="top")
+var = var.add_heading(name='Coke products', categories=1, anchor="top")
+var = var.add_heading(name='Sprite products', categories=5, anchor="top")
 ```
 
 As you can see in the above example, `add_heading()` *returns* the edited version of the variable. This is very important because if you need to continue working with the variable, including by adding additional headings or subtotals, you must at each step use the most recently returned version of the variable. Otherwise, you will only end up with the last heading or subtotal you added.
@@ -551,8 +551,8 @@ As you can see in the above example, `add_heading()` *returns* the edited versio
 A subtotal is the auto-aggregation of a number of categories. Add a subtotal with the following.
 
 ```python
-var = var.add_heading(name='Coke products', categories=[1,2,3,4], anchor="top")
-var = var.add_heading(name='Sprite products', categories=[5,6,7], anchor="top")
+var = var.add_subtotal(name='Coke products', categories=[1,2,3,4], anchor="top")
+var = var.add_subtotal(name='Sprite products', categories=[5,6,7], anchor="top")
 ```
 
 As you can see in the above example, `add_subtotal()` *returns* the edited version of the variable. This is very important because if you need to continue working with the variable, including by adding additional headings or subtotals, you must at each step use the most recently returned version of the variable. Otherwise, you will only end up with the last heading or subtotal you added.
