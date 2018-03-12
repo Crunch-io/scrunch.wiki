@@ -331,6 +331,20 @@ ds.exclude('starttime < "2015-01-01T12"')             # day, hour
 ds.exclude('starttime < "2015-01-01")')               # day only
 ```
 
+## Deleting rows (permanently)
+
+It's possible to permanently delete rows in the dataset using `drop_rows`. This cannot be undone except by reverting to a previous savepoint.
+
+#### `drop_rows`
+
+To permanently delete rows use the following
+
+```python
+ds.drop_rows("disposition != 1")
+```
+
+
+
 ## Exclusion filters (aka: drop rules)
 
 Exclusion filters are used to hide invalid data. In the context of a survey this could be respondents who spent too little time answering it ("speeders"), rows with inconsistent data, etc.. In Crunch, this is done using exclusion filters, which are specified using a logical expression.
