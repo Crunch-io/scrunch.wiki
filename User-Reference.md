@@ -954,12 +954,12 @@ CategoryList([
 ])
 ```
 
-#### `reorder`
+#### `order`
 
-Use the method `reorder`, which takes a `list` of `int` or `str` corresponding to either category `id` or `name`, to updates their order.
+Use the method `order`, which takes a `list` of `int` or `str` corresponding to either category `id` or `name`, to updates their order.
 
 ```python
->>> dataset['categorical_variable'].categories.reorder(2, 1, -1)
+>>> dataset['categorical_variable'].categories.order(2, 1, -1)
 >>> dataset['categorical_variable'].categories
 CategoryList([
     (2, Category(name="No", id=2, numeric_value=2, missing=False, selected=False)),
