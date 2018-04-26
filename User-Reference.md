@@ -1113,6 +1113,88 @@ Since the contents of a group could be other groups or variables instructions fo
 ds.order['|'].reorder(items=['user_id', 'music', 'religion', 'hobbies', 'Account Group'])
 ds.order['|Account Group|User Information'].reorder(items=['gender', 'first_name', 'last_name'])
 ```
+
+## Order and organization via folders
+
+Variables can be organized into nested folders for convenience. A new `Folder` class is introduced that contains methods to manipulate variables and subfolders.
+
+The folders API is accessed via:
+
+```python
+# Obtains the root folder for variables
+root_folder = dataset.folders.root
+```
+
+### `children`
+
+The elements inside a folder are a mix of `Variable` and `Folder` instance, they are available under the `.children` property.
+
+```python
+children = root_folder.children
+for child in children:
+    if isinstance(child, Variable):
+        print("I am variable %s" % child.name)
+    elif isinstance(child, Folder):
+        print("I am a subfolder %s" % child.name)
+```
+
+### `make_subfolder`
+
+To organize the variables in folders, it is necessary to create subfolders using the `make_subfolder` method in `Folder` instances.
+
+```python
+l1 = root_folder.make_subfolder("level 1")
+l2 = l1.make_subfolder("level 2")
+l3 = l2.make_subfolder("level 3")
+```
+
+### `get`
+
+Subfolders are always created as the last element of the parent folder. It is possible to get a deeply nested subfolder or variable by using its `|` separated path.
+
+```python
+l3 = root_folder.get("| level 1 | level 2 | level 3")
+l3.path  # prints "| level 1 | level 2 | level 3"
+```
+
+### `move_here`
+
+To put variables or folders inside other folders, the `move_here` accepts a list of instances and appends them to the target folder.
+
+```python
+folder_a = root_folder.make_subfolder("A")
+folder_b = root_folder.make_subfolder("B")
+
+age_var = dataset['Age']
+gender_var = dataset['Gender']
+
+folder_a.move_here(age_var, folder_b, gender_var)
+folder_b.move_here(age_var)
+
+assert [c.name for c in folder_a.children] == ["B", "Gender"]
+assert [c.name for c in folder_b.children] == ["Age"]
+```
+
+### `reorder`
+
+To reorder the contents of a folder, the `reorder` method accepts a list of the folder children and updates the order
+
+```python
+children = folder_a.children
+assert [c.name for c in folder_a.children] == ["B", "Gender"]
+folder_a.reorder(reversed(children)
+assert [c.name for c in folder_a.children] == ["Gender", "B"]
+```
+
+To change the name of a folder, use the `rename` method
+
+```python
+assert folder_a.name == "A"
+folder_a.rename("Renamed")
+assert folder_a.name == "Renamed"
+assert folder_a.parent.get("Renamed").url == folder_a.url
+```
+
 ## CrunchBoxes
 
 CrunchBoxes are snapshots of a dataset that can appear in a web page outside of the Crunch App. The data captured in a CrunchBox can be multidimensional in that it can show more than just one piece of data from the dataset (end users can interact with it to change the view they are looking at). 
