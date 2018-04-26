@@ -1175,6 +1175,11 @@ assert [c.name for c in folder_a.children] == ["B", "Gender"]
 assert [c.name for c in folder_b.children] == ["Age"]
 ```
 
+It is also possible to move variables by referencing them by **alias**
+```python
+folder_a.move_here("Age", folder_b, "Gender")
+```
+
 ### `reorder`
 
 To reorder the contents of a folder, the `reorder` method accepts a list of the folder children and updates the order
