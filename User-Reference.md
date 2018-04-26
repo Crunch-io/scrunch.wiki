@@ -1148,6 +1148,24 @@ l2 = l1.make_subfolder("level 2")
 l3 = l2.make_subfolder("level 3")
 ```
 
+It is possible to create subfolders in specific positions indicating `before` or `after` another element name (or variable alias) or by its particular location.
+
+```python
+root = self.ds.folders.root
+root.make_subfolder("p1")
+root.make_subfolder("p2")
+root.make_subfolder("p3")
+
+root.make_subfolder("A", before="p2")
+assert [c.name for c in root.children] == ["p1", "A", "p2", "p3"])
+
+root.make_subfolder("B", after="p2")
+assert [c.name for c in root.children] == ["p1", "A", "p2", "B", "p3"])
+
+root.make_subfolder("C", position=3)
+assert [c.name for c in root.children] == ["p1", "A", "C", "p2", "B", "p3"])
+```
+
 ### `get`
 
 Subfolders are always created as the last element of the parent folder. It is possible to get a deeply nested subfolder or variable by using its `|` separated path.
