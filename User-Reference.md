@@ -1197,6 +1197,7 @@ It is also possible to move variables by referencing them by **alias**
 ```python
 folder_a.move_here("Age", folder_b, "Gender")
 ```
+Additionally, `move_here` accepts the `before`, `after` and `position` argument to place the newly moved items in a particular location in the graph.
 
 ### `reorder`
 
