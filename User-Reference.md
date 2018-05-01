@@ -1233,7 +1233,7 @@ assert folder_a.parent.get("Renamed").url == folder_a.url
 | Action | Orders API | Folders API |  Details    |
 |------------|------------|-------------|-------------|
 | Obtain the root element | `root = dataset.order['\|']` | `root = dataset.folders.root` | |
-| Fetch a sub folder/group | `root['\|path \| group']` | `root.get('\|path \| folder')` | Use the `.get()` method |
+| Fetch a sub folder/group | `root['\|path \| group']` | `root['\|path \| folder']` |  |
 | Make a new group/subfolder | `group.create_group()` | `folder.create_folder()` | Both take `after`, `before`, `position` and `alias` optional arguments |
 | Change the name of a group | `group.rename()` | `folder.rename()` | Both take string as the new name |
 | Add to the end of  group | `group.append()` | `folder.append()` | Receives either a list of strings (variable alias) or of `Folder` and `Variable` instances that will be added to the end of the target folder. In the folders API this is a wrapper around the `.move_here()` method | 
