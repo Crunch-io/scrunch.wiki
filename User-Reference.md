@@ -1138,25 +1138,27 @@ for child in children:
         print("I am a subfolder %s" % child.name)
 ```
 
-### `make_subfolder`
+### `create_folder`
 
 To organize the variables in folders, it is necessary to create subfolders using the `make_subfolder` method in `Folder` instances.
 
 ```python
-l1 = root_folder.make_subfolder("level 1")
-l2 = l1.make_subfolder("level 2")
-l3 = l2.make_subfolder("level 3")
+l1 = root_folder.create_folder("level 1")
+l2 = l1.create_folder("level 2")
+l3 = l2.create_folder("level 3")
 ```
 
 It is possible to create subfolders in specific positions indicating `before` or `after` another element name (or variable alias) or by its particular location.
 
+Additionally, it takes the `alias` keyword that receives a list of aliases of the variables to be included as part of the newly created folder. They'll be moved out of their current location.
+
 ```python
 root = self.ds.folders.root
-root.make_subfolder("p1")
-root.make_subfolder("p2")
-root.make_subfolder("p3")
+root.create_folder("p1")
+root.create_folder("p2")
+root.create_folder("p3")
 
-root.make_subfolder("A", before="p2")
+root.create_folder("A", before="p2")
 assert [c.name for c in root.children] == ["p1", "A", "p2", "p3"])
 
 root.make_subfolder("B", after="p2")
@@ -1206,9 +1208,15 @@ To reorder the contents of a folder, the `reorder` method accepts a list of the 
 ```python
 children = folder_a.children
 assert [c.name for c in folder_a.children] == ["B", "Gender"]
-folder_a.reorder(reversed(children)
+folder_a.reorder(reversed(children))
 assert [c.name for c in folder_a.children] == ["Gender", "B"]
+folder_a.reorder(items=children)
+assert [c.name for c in folder_a.children] == ["B", "Gender"]
 ```
+
+It is also possible to send the name strings of the contents of the folder for reordering.
+
+### `rename`
 
 To change the name of a folder, use the `rename` method
 
@@ -1218,6 +1226,23 @@ folder_a.rename("Renamed")
 assert folder_a.name == "Renamed"
 assert folder_a.parent.get("Renamed").url == folder_a.url
 ```
+
+
+## Orders to folders conversion cheat sheet
+
+| Action | Orders API | Folders API |  Details    |
+|------------|------------|-------------|-------------|
+| Obtain the root element | `root = dataset.order['\|']` | `root = dataset.folders.root` | |
+| Fetch a sub folder/group | `root['\|path \| group']` | `root.get('\|path \| folder')` | Use the `.get()` method |
+| Make a new group/subfolder | `group.create_group()` | `folder.create_folder()` | Both take `after`, `before`, `position` and `alias` optional arguments |
+| Change the name of a group | `group.rename()` | `folder.rename()` | Both take string as the new name |
+| Add to the end of  group | `group.append()` | `folder.append()` | Receives either a list of strings (variable alias) or of `Folder` and `Variable` instances that will be added to the end of the target folder. In the folders API this is a wrapper around the `.move_here()` method | 
+| Add on arbitrary position | `group.insert()` | `folder.insert()` | Another wrapper of `Folder.move_here()` that takes a list of variable alias or instances of `Folder` and `Variable` as well as a `position` argument that will move the elements to the desired folder. |
+| Move a variable to a group | `variable.move(path)` | `variable.move_to_folder(path)` | Both take the same path as target folder argument and optional `before`, `after` and `position` arguments to indicate the destination position of the single variable. This is also a wrapper for `Folder.move_here()` |
+| Move many elements to a group | `not available` | `folder.move_here(elements)` | Allows to move several items to a folder in one call. It takes either a list of strings (variable aliases) or `Folder` and `Variable` instances. By default they will be appended at the end of the folder. It optionally takes the `before`, `after` and `position` arguments to indicate the location of the new elements. |
+| Reorder the contents of a group | `group.reorder()`  | `folder.reorder()` | The folders API takes a list of strings (that can be variable alias/names or folder names that are currently part of the folder and will reorder the contents accordingly. This also takes a list of `Folder` and `Variable` instances to reorder, the same outpuf of `folder.children` |
+| The list of elements of a group | `list(group)` | `folder.children` | There is a specific `.children` method that returns a list of `Variable` or `Folder` instances of the contents |
+
 
 ## CrunchBoxes
 
