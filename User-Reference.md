@@ -701,6 +701,12 @@ In the following example any data in the variable `weight`, where the variable `
 ds.replace_values({'weight': 1}, filter='segement in [2, 5]')
 ```
 
+To _remove_ data from a variable pass `None` to it, as in the next example where any/all values that may have been in the `weight` variable are being overwritten with nothing:
+
+```python
+ds.replace_values({'weight': None}')
+```
+
 **NOTE:** This method cannot currently be used to edit array variables (`categorical_array` and `multiple_response`).
  
 ## Derived variables
