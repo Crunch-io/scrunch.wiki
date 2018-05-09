@@ -687,6 +687,22 @@ my_array.unbind()
 
 This will result all of the subvariables in the targeted array becoming independent `categorical` variables on the dataset. 
 
+#### `replace_values`
+
+The values for specific variables can be changed explicitly (i.e. without using a filter expression or derivation to generate values independently for each row) using `replace_values`. Using this method a variable is named and a value is given, which will then overwrite any data already in that variable.
+
+Optionally, a filter expression can be provided, in which case the data will only be applied to rows satisfying that expression.
+
+Multiple variables and values can be defined at the same time as long as the edits all conform to the same filter (if any).
+
+In the following example any data in the variable `weight`, where the variable `segment` is either `2` or `5`, will be overwritten with the value `1`.
+
+```python
+ds.replace_values({'weight': 1}, filter='segement in [2, 5]')
+```
+
+**NOTE:** This method cannot currently be used to edit array variables (`categorical_array` and `multiple_response`).
+ 
 ## Derived variables
 
 Scrunch provides a number of ways to add derived variables to a dataset.
