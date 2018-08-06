@@ -145,3 +145,38 @@ You can organize datasets with the `place` method. Take note that only absolute 
 ]
 
 ```
+
+
+# Managing sub projects
+
+[With recent API changes](http://docs.crunch.io/endpoint-reference/endpoint-projects.html), Crunch is dropping support for a per-project Shoji order organization in favor of a nested project hierarchy to organize datasets.
+
+Projects' `index` members will contain both datasets that belong to it as well as projects that could be nested inside them.
+
+As a result, Scrunch will now use that API to organize projects. Now the `Project` class contains the same methods as the old `project.order` helper, but it is still available for compatibility purposes.
+
+```
+>>> from scrunch import get_project
+
+>>> pro = get_project('my project')
+>>> type(pro.order)
+<class 'scrunch.datasets.Project'>
+>>> type(pro.order['|'])
+<class 'scrunch.datasets.Project'>
+>>> pro.order['|'].is_root  # There is no concept of root anymore
+True
+>>> project_a = pro.order['|'].create_group('A Group')
+>>> project_a
+```
+
+The same methods of the original Scrunch API are available.
+
+ * `rename`: Renames a project
+ * `place`: Moves a project or dataset inside the current project
+ * `create_group`: Creates a new sub project as child of the current one
+ * `reorder`: Receives a list of the datasets and projects in the current project and updates their order
+
+As well as a new Scrunch API is available:
+
+ * `create_project`: Preferred method, `create_group` is an alias of this
+ * `move_here`: Receives a list of projects or datasets and places them inside the current project
