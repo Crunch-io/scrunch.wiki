@@ -983,7 +983,7 @@ subvar.edit(name='new name')
 Categorical variables expose their categories as a `CategoryList` instance which is a subclass of `collections.OrderedDict`.
 
 ```python
->>> Dataset['categorical_variable'].categories
+>>> var.categories
 CategoryList([
     (1, Category(name="Yes", id=1, numeric_value=None, missing=False, selected=False)),
     (2, Category(name="No", id=2, numeric_value=None, missing=False, selected=False)),
@@ -996,9 +996,9 @@ CategoryList([
 It's possible to edit all attributes of the categories except their `id` using the `edit` method.
 
 ```python
->>> dataset['categorical_variable'].categories[1].edit(name="Sí", numeric_value=1)
->>> dataset['categorical_variable'].categories[2].edit(numeric_value=2)
->>> dataset['categorical_variable'].categories
+>>> var.categories[1].edit(name="Sí", numeric_value=1)
+>>> var.categories[2].edit(numeric_value=2)
+>>> var.categories
 CategoryList([
     (1, Category(name="Sí", id=1, numeric_value=None, missing=False, selected=False)),
     (2, Category(name="No", id=2, numeric_value=2, missing=False, selected=False)),
@@ -1011,8 +1011,8 @@ CategoryList([
 Use the method `order`, which takes a `list` of `int` or `str` corresponding to either category `id` or `name`, to updates their order.
 
 ```python
->>> dataset['categorical_variable'].categories.order(2, 1, -1)
->>> dataset['categorical_variable'].categories
+>>> var.categories.order(2, 1, -1)
+>>> var.categories
 CategoryList([
     (2, Category(name="No", id=2, numeric_value=2, missing=False, selected=False)),
     (1, Category(name="Sí", id=1, numeric_value=None, missing=False, selected=False)),
@@ -1027,10 +1027,40 @@ All unmentioned categories will remain at the end of the order, in their current
 You can also quickly see the `id` values for each category using `list`:
 
 ```python
->>> list(dataset['categorical_variable'].categories)
+>>> list(var.categories)
 
 [2, 1, -1]
 ```
+
+#### `add_category`
+
+You can add new categories to an existing variable:
+
+```python
+>>> var.add_category(
+... 	id=5, 
+...     name="No sé", 
+...     numeric_value=None, 
+...     missing=False,
+...     before_id=-1
+... )
+>>> var.categories
+CategoryList([
+    (2, Category(name="No", id=2, numeric_value=2, missing=False, selected=False)),
+    (1, Category(name="Sí", id=1, numeric_value=None, missing=False, selected=False)),
+    (5, Category(name="No sé", id=5, numeric_value=None, missing=False, selected=False)),
+    (-1, Category(name="No Data", id=2, numeric_value=None, missing=True, selected=False))
+])
+```
+
+#### `delete`
+
+You can also delete a category if necessary. It is recommended any data corresponding to such a category be removed beforehand (for example by using `replace_values`):
+
+```python
+var.categories[5].delete()
+```
+
 ## Order and organization
 
 Variables can be ordered and organized into (nested) groups for convenience and clarity. There are two main classes involved, `Order` and `Group`.
