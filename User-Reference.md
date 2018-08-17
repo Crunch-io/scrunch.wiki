@@ -700,17 +700,21 @@ Multiple variables and values can be defined at the same time as long as the edi
 In the following example any data in the variable `weight`, where the variable `segment` is either `2` or `5`, will be overwritten with the value `1`.
 
 ```python
-ds.replace_values({'weight': 1}, filter='segement in [2, 5]')
+ds['weight'].replace_values(value=1, filter='segement in [2, 5]')
 ```
 
 To _remove_ data from a variable pass `None` to it, as in the next example where any/all values that may have been in the `weight` variable are being overwritten with nothing:
 
 ```python
-ds.replace_values({'weight': None}')
+ds['weight'].replace_values(value=None)
 ```
 
-**NOTE:** This method cannot currently be used to edit array variables (`categorical_array` and `multiple_response`).
- 
+To replace subvariable values use the same approach directly on the subvariable:
+
+```python
+ds[alias][subalias].replace_values(value=None)
+```
+
 ## Derived variables
 
 Scrunch provides a number of ways to add derived variables to a dataset.
