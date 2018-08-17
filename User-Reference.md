@@ -521,7 +521,9 @@ Variables are available as members of the dataset object, like a dictionary. Lik
 
 Editable attributes are: `name`, `description`, `view`, `notes` and `format`.
 
-The immutable attributes are: `id`, `alias`, `type`, `categories`, `discarded`* and `url`.
+The immutable attributes are: `id`, `type`, `categories`, `discarded`* and `url`.
+
+Special attributes: `alias` is editable but only for non-streaming datasets.
 
 #### `edit`
 
