@@ -905,6 +905,36 @@ After doing this both the original typed variable and the newly cast version of 
 
 **NOTE:** If you want to `cast` a `categorical` to a `numeric` you **must** provide `numeric_values` for the categories that you want to be `cast`. Any categories without a `numeric_value` will be missing in your new `numeric`.
 
+## `datetime` variable resolution
+
+`datetime` variables have a unique attribute known as "resolution". This attribute may describe one of two things:
+
+1. The time span units described explicitly by the case data (`datetime` is typically stored in milliseconds)
+2. The rollup time span units used to render the `datetime` case data in the app (e.g. dates are typically rendered in days, weeks, quarters or years)
+
+The Crunch app displays `datetime` data by rendering the case data as if it were stored with the variable's `rollup_resolution`. The default `rollup_resolution` of a `datetime` variable is the case data's actual `resolution`.
+
+#### `edit_resolution`
+
+Analyzing `datetime` data in its typically millisecond resolution is often not useful and so the `edit_resolution` method can be used to apply a `rollup_resolition` using one of the following codes:
+
+```
+    'Y':  Year
+    'Q':  Quater
+    'M':  Month
+    'W':  Week
+    'D':  Day
+    'h':  Hour
+    'm':  Minute
+    'ms': Millisecond
+```
+
+For example, to render `var` in the app in weeks:
+
+```python
+var.edit_resolution('W')
+```
+
 ## Variable navigation/iteration
 
 Dataset variables behave as a Python dictionary in the sense of a Dataset being the structure and variables the elements or keys of the dictionary. Since dictionaries are referenced by key in this case the key is a variable `label` and a value is an instance of the class Variable.
