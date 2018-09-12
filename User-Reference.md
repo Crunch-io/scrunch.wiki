@@ -756,6 +756,77 @@ new_var = ds.create_categorical(
 
 `multiple` controls whether or not the new variable should be created as a `multiple_response`. If `False` (the default) it will be created as a simple `categorical` (single response). If your `case` statements are not mutually exclusive you should make sure `multiple=True` in order to capture all of your `case` statements correctly.
 
+#### `derive_multiple_response`
+
+This method creates a new derived `multiple_response` to the dataset with full control over the `selected`/`not selected`/`missing` categories for each subvariable. 
+
+In the following example the `categories` that in the new `multiple_response` are giving explicitly. This allows full control over the `selected` and `missing` attributes of each. For each category `'selected': False` and `'missing: False'` will be assumed and should be overrided explicitly (as in the following, where `1` is `selected` and `-1` is `missing`).
+
+The variable's `subvariables` must also be defined, including for each the `case` expressions for each category. These subvariables will be what is displayed as if they were categories in the UI (in this case "Coke", "Pepsi", "Other", "None" and "Code or Pepsi").
+
+`alias`, `name`, `description` and `notes` will be inherited by the new variable directly.
+
+```python
+new_var = ds.derive_multiple_response(
+    name='Preferred drinks',
+    alias='drinks',
+    description='Which drinks do you prefer?',
+    notes='',
+    categories=[
+        {'id': 1, 'name': 'Selected', 'selected': True},
+        {'id': 2, 'name': 'Not Selected'},
+        {'id': -1, 'name': 'No Data', 'missing': True}
+    ],
+    subvariables=[
+        {
+            'id': 1,
+            'name': 'Coke',
+            'cases': {
+                1: 'q1 in [1]', 
+                2: 'not q1 in [1] and valid(q1)', 
+                -1: 'missing(q1)', 
+            }
+        },
+        {
+            'id': 2,
+            'name': 'Pepsi',
+            'cases': {
+                1: 'q1 in [2]', 
+                2: 'not q1 in [2] and valid(q1)', 
+                -1: 'missing(q1)', 
+            }
+        },
+        {
+            'id': 3,
+            'name': 'Other',
+            'cases': {
+                1: 'q1 in [95]', 
+                2: 'not q1 in [95] and valid(q1)', 
+                -1: 'missing(q1)', 
+            }
+        },
+        {
+            'id': 4,
+            'name': 'None',
+            'cases': {
+                1: 'q1 in [99]', 
+                2: 'not q1 in [99] and valid(q1)', 
+                -1: 'missing(q1)', 
+            }
+        },
+        {
+            'id': 5,
+            'name': 'Coke or Pepsi',
+            'cases': {
+                1: 'q1 in [1, 2]', 
+                2: 'not q1 in [1, 2] and valid(q1)', 
+                -1: 'missing(q1)', 
+            }
+        }
+    ]
+)
+```
+
 #### `combine_categories`
 
 This method combines a number of categories on a given variable into a new derived variable (single or multiple response). A `map` argument here takes the place of the `case` statement from `create_categorical` example because because the conditions for the new variable may only rely on the parent variable from which it is being created.
