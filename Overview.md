@@ -102,7 +102,7 @@ Get into the scrunch directory and install all development dependencies
 
 ```
 cd scrunch
-pip install -r dev_requirements.txt
+pip install -e .[testing] -r requirements.txt
 ```
 
 ### How to run the tests
