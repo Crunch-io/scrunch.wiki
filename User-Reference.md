@@ -760,7 +760,7 @@ new_var = ds.create_categorical(
 
 This method creates a new derived `multiple_response` to the dataset with full control over the `selected`/`not selected`/`missing` categories for each subvariable. 
 
-In the following example the `categories` that in the new `multiple_response` are giving explicitly. This allows full control over the `selected` and `missing` attributes of each. For each category `'selected': False` and `'missing: False'` will be assumed and should be overrided explicitly (as in the following, where `1` is `selected` and `-1` is `missing`).
+In the following example the `categories` that in the new `multiple_response` are giving explicitly. This allows full control over the `selected` and `missing` attributes of each. For each category `'selected': False` and `'missing: False'` will be assumed and should be overrided explicitly (as in the following, where `1` is `selected` and `3` is `missing`).
 
 The variable's `subvariables` must also be defined, including for each the `case` expressions for each category. These subvariables will be what is displayed as if they were categories in the UI (in this case "Coke", "Pepsi", "Other", "None" and "Code or Pepsi").
 
