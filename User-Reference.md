@@ -775,7 +775,7 @@ new_var = ds.derive_multiple_response(
     categories=[
         {'id': 1, 'name': 'Selected', 'selected': True},
         {'id': 2, 'name': 'Not Selected'},
-        {'id': -1, 'name': 'No Data', 'missing': True}
+        {'id': 3, 'name': 'No Data', 'missing': True}
     ],
     subvariables=[
         {
@@ -784,7 +784,7 @@ new_var = ds.derive_multiple_response(
             'cases': {
                 1: 'q1 in [1]', 
                 2: 'not q1 in [1] and valid(q1)', 
-                -1: 'missing(q1)', 
+                3: 'missing(q1)', 
             }
         },
         {
@@ -793,7 +793,7 @@ new_var = ds.derive_multiple_response(
             'cases': {
                 1: 'q1 in [2]', 
                 2: 'not q1 in [2] and valid(q1)', 
-                -1: 'missing(q1)', 
+                3: 'missing(q1)', 
             }
         },
         {
@@ -802,7 +802,7 @@ new_var = ds.derive_multiple_response(
             'cases': {
                 1: 'q1 in [95]', 
                 2: 'not q1 in [95] and valid(q1)', 
-                -1: 'missing(q1)', 
+                3: 'missing(q1)', 
             }
         },
         {
@@ -811,7 +811,7 @@ new_var = ds.derive_multiple_response(
             'cases': {
                 1: 'q1 in [99]', 
                 2: 'not q1 in [99] and valid(q1)', 
-                -1: 'missing(q1)', 
+                3: 'missing(q1)', 
             }
         },
         {
@@ -820,7 +820,7 @@ new_var = ds.derive_multiple_response(
             'cases': {
                 1: 'q1 in [1, 2]', 
                 2: 'not q1 in [1, 2] and valid(q1)', 
-                -1: 'missing(q1)', 
+                3: 'missing(q1)', 
             }
         }
     ]
