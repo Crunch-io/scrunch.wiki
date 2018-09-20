@@ -721,9 +721,21 @@ Scrunch provides a number of ways to add derived variables to a dataset.
 
 #### `create_categorical`
 
-This dataset method adds a new derived categorical (single or multiple response). 
+This dataset method adds a new derived variable that can be either single (`categorical`) or multiple-response (`multiple_response`). When used to create a `multiple_response` this method acts as a convenient wrapper around the more explicit `derive_multiple_response`, which should be used if more control than this method allows for is required. 
 
-For example: 
+`alias`, `name`, `description` and `notes` will be inherited by the new variable directly.
+
+`multiple` controls whether or not the new variable should be created as a `multiple_response`. If `False` (the default) it will be created as a simple `categorical` (single-response). If your `case` statements are not mutually exclusive you should make sure `multiple=True` in order to capture all of your `case` statements correctly.
+
+###### `categorical` 
+
+When a single-response (`categorical`) variable is needed `multiple` should be omitted or set to false (`missing=False`). 
+
+`categories` is a list of dictionaries with the required keys `id`, `name` and `case`. 
+
+`case` is the logical expression describing which respondents should be recoded into each `id` of the new variable. The `name` for each category will be shown in the UI. 
+
+`numeric_value` may also be given to a category `case` to set factors for each category if they need to differ from the `id` (for example in the calculation of a mean).
 
 ```python
 new_var = ds.create_categorical(
@@ -741,20 +753,77 @@ new_var = ds.create_categorical(
         {'id': 7, 'name': 'Women 25-34', 'case': 'gender == 2 and agerange == 2'},
         {'id': 8, 'name': 'Women 35-44', 'case': 'gender == 2 and agerange == 3'},
         {'id': 9, 'name': 'Women 45-54', 'case': 'gender == 2 and agerange == 4'},
-        {'id': 10, 'name': 'Women 55+', 'case': 'gender == 2 and agerange == 5'}], 
-    multiple=False
+        {'id': 10, 'name': 'Women 55+', 'case': 'gender == 2 and agerange == 5'}]
 )
 ```
 
-`alias`, `name`, `description` and `notes` will be inherited by the new variable directly.
+###### `multiple_response` 
 
-`categories` is a list of dictionaries with the required keys `id`, `name` and `case`. 
+When a multiple-response (`multiple_response`) variable is needed `multiple` must be set to true (`missing=True`).
 
-`case` is the logical expression describing which respondents should be recoded into each `id` of the new variable. The `name` for each category will be shown in the UI. 
+`muliple_response` variables are arrays and the `categories` given will be interpreted as instructions as the array's `subvaraibles`. The new `multiple_response` array will be given the following default set of categories:
 
-`numeric_value` may also be given to a category `case` to set factors for each category if they need to differ from the `id` (for example in the calculation of a mean).
+| id | name         | selected | missing |
+|----|--------------|----------|---------|
+| 1  | Selected     | True     | False   |
+| 2  | Not Selected | False    | False   |
+| 3  | No Data      | False    | True    |
 
-`multiple` controls whether or not the new variable should be created as a `multiple_response`. If `False` (the default) it will be created as a simple `categorical` (single response). If your `case` statements are not mutually exclusive you should make sure `multiple=True` in order to capture all of your `case` statements correctly.
+In this case `categories` is a list of dictionaries with the required keys `id`, `name` and `case`.
+
+`id` will be combined with the alias of the new variable to uniquely name the `multiple_response` array's `subvariables`. For example when creating a new `multiple_response` with the alias `drinks` a "category" with the `'id': 1` will result in a `subvariable` with the `alias` `drinks_1`.
+
+`case` indicates the condition required for that "category" (`subvaraible`) to be considered **selected**.
+
+Optionally, `missing_case` can be given and indicates the condition for that "category" (`subvaraible`) to be considered **missing**.
+
+Rows in the data for each "category" (`subvaraible`), respectively, will be considered to be **not selected** if they satisfy neither `case` nor `missing_case`, or if they do not satisfy `case` and `missing_case` has not been given.
+
+**NOTE:** Remember that **not selected** is still considered to be a valid response and is not missing, even though such cases will not be counted as **selected** for that "category" (`subvariable`).
+
+`missing_case` can be given EITHER once to the method as a whole OR individually for each "category" (`subvaraible`).
+
+If `missing_case` is given to the method itself it will be applied automatically as the `missing_case` for each "category" (`subvaraible`), as in the following example:
+
+```python
+new_var = ds.create_categorical(
+    alias='drinks', 
+    name='Preferred drinks',
+    description='Which drinks do you prefer?',
+    notes='',
+    multiple=True,
+    missing_case='missing(q1)'
+    categories=[
+        {'id': 1, 'name': 'Coke products', 'case': 'q1 in [1,2,3,4,5]'},
+        {'id': 2, 'name': 'Pepsi products', 'case': 'q1 in [6,7,8,9,10]'},
+        {'id': 3, 'name': 'No sugar products', 'case': 'q1 in [2,3,7,8]'},
+        {'id': 4, 'name': 'Diet products', 'case': 'q1 in [2,7]'},
+        {'id': 5, 'name': 'Diet alternative products', 'case': 'q1 in [3,8]'},
+        {'id': 6, 'name': 'Other', 'case': 'q1 in [11,12,13,14,15]'}        
+   ]
+)
+```
+
+Alternatively, `missing_case` can be given explicitly to all, some or none of the "categories" (`subvaraibles`):
+
+
+```python
+new_var = ds.create_categorical(
+    alias='drinks', 
+    name='Preferred drinks',
+    description='Which drinks do you prefer?',
+    notes='',
+    multiple=True,
+    categories=[
+        {'id': 1, 'name': 'Coke products', 'case': 'q1 in [1,2,3,4,5]', 'missing_case': 'missing(q1)'},
+        {'id': 2, 'name': 'Pepsi products', 'case': 'q1 in [6,7,8,9,10]', 'missing_case': 'missing(q1)'},
+        {'id': 3, 'name': 'No sugar products', 'case': 'q1 in [2,3,7,8]', 'missing_case': 'missing(q1)'},
+        {'id': 4, 'name': 'Diet products', 'case': 'q1 in [2,7]', 'missing_case': 'missing(q1)'},
+        {'id': 5, 'name': 'Diet alternative products', 'case': 'q1 in [3,8]', 'missing_case': 'missing(q1)'},
+        {'id': 6, 'name': 'Other', 'case': 'q1 in [11,12,13,14,15]', 'missing_case': 'missing(q1)'}
+   ]
+)
+```
 
 #### `derive_multiple_response`
 
