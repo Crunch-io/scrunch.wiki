@@ -680,7 +680,7 @@ ds.move_to_categorical_array(
 
 #### `unbind`
 
-It's possible to "unbind" all (and only all) of the subvaraibles in a _non-derived/material_ `categorical_array` using `unbind`.
+It's possible to "unbind" all (and only all) of the subvariables in a _non-derived/material_ `categorical_array` using `unbind`.
 
 ```python
 my_array = ds[alias]
@@ -761,7 +761,7 @@ new_var = ds.create_categorical(
 
 When a multiple-response (`multiple_response`) variable is needed `multiple` must be set to true (`missing=True`).
 
-`muliple_response` variables are arrays and the `categories` given will be interpreted as instructions as the array's `subvaraibles`. The new `multiple_response` array will be given the following default set of categories:
+`muliple_response` variables are arrays and the `categories` given will be interpreted as instructions as the array's `subvariables`. The new `multiple_response` array will be given the following default set of categories:
 
 | id | name         | selected | missing |
 |----|--------------|----------|---------|
@@ -773,17 +773,17 @@ In this case `categories` is a list of dictionaries with the required keys `id`,
 
 `id` will be combined with the alias of the new variable to uniquely name the `multiple_response` array's `subvariables`. For example when creating a new `multiple_response` with the alias `drinks` a "category" with the `'id': 1` will result in a `subvariable` with the `alias` `drinks_1`.
 
-`case` indicates the condition required for that "category" (`subvaraible`) to be considered **selected**.
+`case` indicates the condition required for that "category" (`subvariable`) to be considered **selected**.
 
-Optionally, `missing_case` can be given and indicates the condition for that "category" (`subvaraible`) to be considered **missing**.
+Optionally, `missing_case` can be given and indicates the condition for that "category" (`subvariable`) to be considered **missing**.
 
-Rows in the data for each "category" (`subvaraible`), respectively, will be considered to be **not selected** if they satisfy neither `case` nor `missing_case`, or if they do not satisfy `case` and `missing_case` has not been given.
+Rows in the data for each "category" (`subvariable`), respectively, will be considered to be **not selected** if they satisfy neither `case` nor `missing_case`, or if they do not satisfy `case` and `missing_case` has not been given.
 
 **NOTE:** Remember that **not selected** is still considered to be a valid response and is not missing, even though such cases will not be counted as **selected** for that "category" (`subvariable`).
 
-`missing_case` can be given EITHER once to the method as a whole OR individually for each "category" (`subvaraible`).
+`missing_case` can be given EITHER once to the method as a whole OR individually for each "category" (`subvariable`).
 
-If `missing_case` is given to the method itself it will be applied automatically as the `missing_case` for each "category" (`subvaraible`), as in the following example:
+If `missing_case` is given to the method itself it will be applied automatically as the `missing_case` for each "category" (`subvariable`), as in the following example:
 
 ```python
 new_var = ds.create_categorical(
@@ -804,7 +804,7 @@ new_var = ds.create_categorical(
 )
 ```
 
-Alternatively, `missing_case` can be given explicitly to all, some or none of the "categories" (`subvaraibles`):
+Alternatively, `missing_case` can be given explicitly to all, some or none of the "categories" (`subvariables`):
 
 
 ```python
