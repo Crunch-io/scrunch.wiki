@@ -36,6 +36,7 @@ Sometimes datasets will belong to a project. In this case we need to pass the pr
 ```python
 ds = get_dataset("Dataset X", project="Project Y")
 ```
+
 ## Get a project
 
 When we get a project the existing connection is used (see above).
@@ -72,6 +73,14 @@ You can delete an empty project by using `delete`:
 pr.delete()
 ```
 
+#### `get`
+
+If you know the `name` or `id` of a nested project you can `get` it in the following way:
+
+```python
+pr_b = pr_a.get('Project B')
+```
+
 #### `children`
 
 You can iterate over the contents of a project by using`children`. Items here will be either datasets or projects (which can themselves be iterated over in turn):
@@ -84,13 +93,54 @@ for child in pr.children:
         print("I am a project: %s" % child.name)
 ```
 
-#### `append`
+#### `move_here`
 
-You can add dataset/s from the parent project to a subfolder by using `append` and passing a list of dataset `id`s to `alias`. Note that even if you're only appending one dataset the `id` must still be given in a list.
+To add datasets or projects to a project use `move_here`. By default the given items will be appended at the end. Optionally, a specific `position`, or a relative `before` or `after` position, can be given:   
 
 ```python
-pr.append(alias=[id1, id2])
+pr.move_here(items=[ds])
+pr.move_here(items=[ds1, ds2], position=0)
+pr.move_here(items=[ds1, pr1], before='Dataset X')
+pr.move_here(items=[ds1, ds2], after='Dataset Y')
 ```
+Note that `items` must always be given as a list even if there is only one item.
+
+#### `members`
+
+To see what members have access to the given project you need to access the `Members` instance on each project using:
+
+```python
+members = pr.members
+```
+
+## Members
+
+#### `list`
+
+To see the email addresses of all members attached to the project use `list`:
+
+```python
+>>> pr.members.list
+[u'harry.potter@hogwarts.com',
+ u'hermione.granger@hogwarts.com']
+ ```
+  
+ #### `add`, `remove`
+ Add or remove members of the project in the following way:
+ 
+ ```python
+ pr.members.add('ronald.weasley@hogwarts.com')
+ pr.members.remove('ronald.weasley@hogwarts.com') 
+ ````
+ 
+ ### `edit`
+ 
+ To change the permissions of a member:
+ 
+ ```python
+ pr.members.edit('harry.potter@hogwarts.com', {'team_admin': True})
+ pr.members.edit('hermione.granger@hogwarts.com', {'edit': True})
+ ```
 
 ## Editorship / ownership
 
