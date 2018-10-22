@@ -36,7 +36,6 @@ Sometimes datasets will belong to a project. In this case we need to pass the pr
 ```python
 ds = get_dataset("Dataset X", project="Project Y")
 ```
-
 ## Get a project
 
 When we get a project the existing connection is used (see above).
@@ -49,12 +48,12 @@ Getting a project as simple as:
 pr = get_project("Project X")
 ```
 
-#### `create_group`
+#### `create_project`
 
-You can create a subfolder in the project by using `create_group`:
+You can create a nested project by using `create_project`:
 
 ```python
-pr.create_group("Subfolder X")
+pr.create_project("Project Y")
 ```
 
 #### `rename`
@@ -62,7 +61,27 @@ pr.create_group("Subfolder X")
 You can rename an existing subfolder using `rename`:
 
 ```python
-pr.rename("Subfolder Y")
+pr.rename("Project Z")
+```
+
+#### `delete`
+
+You can delete an empty project by using `delete`:
+
+```python
+pr.delete()
+```
+
+#### `children`
+
+You can iterate over the contents of a project by using`children`. Items here will be either datasets or projects (which can themselves be iterated over in turn):
+
+```python
+for child in pr.children:
+    if isinstance(child, Dataset):
+        print("I am dataset: %s" % child.name)
+    elif isinstance(child, Project):
+        print("I am a project: %s" % child.name)
 ```
 
 #### `append`
