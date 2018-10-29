@@ -198,6 +198,8 @@ You can access and edit the members of a team in the following way. If you add a
  u'severus.snape@hotgwarts.com',
  u'harry.potter@hogwarts.com',
  u'hermione.granger@hotgwarts.com']
+ 
+ >>> hogwarts.members.edit('harry.potter@hotgwarts.com', permissions={'team_admin': True})
 ```
 
 ## Editorship / ownership
