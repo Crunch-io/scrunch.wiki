@@ -152,7 +152,7 @@ To see the email addresses of all members attached to the project use `list`:
 
 ## Teams
 
-Teams are a convenience way to manage groups of users as a single unit. 
+Teams are a convenient way to manage groups of users as a single unit. 
 
 You can share datasets with teams as you can with a single user. You can also add a team as a member of a project.
 
