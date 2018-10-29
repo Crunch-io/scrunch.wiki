@@ -172,7 +172,7 @@ You can get an existing team in the following way:
 hogwarts = scrunch.get_team("Hogwarts")
 ```
 
-#### `members`, `list`, `add`
+#### `members`, `list`, `add`, `remove`, `edit`
 
 You can access and edit the members of a team in the following way. If you add a member using `edit=True` that team member will also become a team admin.
 
