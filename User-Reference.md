@@ -150,6 +150,56 @@ To see the email addresses of all members attached to the project use `list`:
  pr.members.edit('hermione.granger@hogwarts.com', {'edit': True})
  ```
 
+## Teams
+
+Teams are a convenience way to manage groups of users as a single unit. 
+
+You can share datasets with teams as you can with a single user. You can also add a team as a member of a project.
+
+#### `create_team`
+
+Create a new team (you will be the only team member and you will be set as the team's admin:
+
+```python
+hogwarts = scrunch.create_team("Hogwarts")
+```
+
+#### `get_team`
+
+You can get an existing team in the following way:
+
+```python
+hotwarts = scrunch.get_team("Hogwarts")
+```
+
+#### `members`, `list`, `add`
+
+You can access and edit the members of a team in the following way. If you add a member using `edit=True` that team member will also become a team admin.
+
+```python
+>>> members = hogwarts.members
+>>> members.list()
+[u'albus.dumbledore.@hogwarts.com']
+
+>>> hogwarts.members.add('severus.snape@hotgwarts.com', edit=True)
+>>> hogwarts.members.add('tom.riddle@hotgwarts.com')
+>>> hogwarts.members.add('harry.potter@hotgwarts.com')
+>>> hogwarts.members.add('hermione.granger@hotgwarts.com')
+>>> hogwarts.members.list()
+[u'albus.dumbledore.@hogwarts.com',
+ u'severus.snape@hotgwarts.com',
+ u'tom.riddle@hotgwarts.com',
+ u'harry.potter@hogwarts.com',
+ u'hermione.granger@hotgwarts.com']
+
+>>> hogwarts.members.remove('tom.riddle@hotgwarts.com')
+>>> hogwarts.members.list()
+[u'albus.dumbledore.@hogwarts.com',
+ u'severus.snape@hotgwarts.com',
+ u'harry.potter@hogwarts.com',
+ u'hermione.granger@hotgwarts.com']
+```
+
 ## Editorship / ownership
 
 One crucial step when manipulating a dataset is that you need to be the dataset's current editor. There are two ways to achieve this.
