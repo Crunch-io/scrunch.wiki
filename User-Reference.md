@@ -169,7 +169,7 @@ hogwarts = scrunch.create_team("Hogwarts")
 You can get an existing team in the following way:
 
 ```python
-hotwarts = scrunch.get_team("Hogwarts")
+hogwarts = scrunch.get_team("Hogwarts")
 ```
 
 #### `members`, `list`, `add`
