@@ -648,11 +648,13 @@ These last 3 arguments are optional.
 
 Variables are available as members of the dataset object, like a dictionary. Like datasets they expose some attributes that can be changed and others that that can only be read.
 
-Editable attributes are: `name`, `description`, `view`, `notes` and `format`.
+Editable attributes are: `name`, `description`, `view`, `notes`, `format` and `uniform_basis`.
 
 The immutable attributes are: `id`, `type`, `categories`, `discarded`* and `url`.
 
 Special attributes: `alias` is editable but only for non-streaming datasets.
+
+`uniform_basis` is a special attribute for `multiple_response` variables. If `uniform_basis=True` (the default) the percentage for each subvariable's selected categories will be calculated against the cumulative base for all of the subvariables. If `uniform_basis=False` the percentages for each subvariable will instead be calculated independently (a so-called *floating base*).
 
 #### `edit`
 
@@ -888,15 +890,17 @@ new_var = ds.create_categorical(
 
 ###### `multiple_response` 
 
-When a multiple-response (`multiple_response`) variable is needed `multiple` must be set to true (`missing=True`).
+When a multiple-response (`multiple_response`) variable is needed `multiple` must be set to true (`missing=True`). 
+
+You will also have the option to set the `uniform_basis` to `True` or `False`. If `uniform_basis=True` (the default) the percentage for each subvariable's selected categories will be calculated against the cumulative base for all of the subvariables. If `uniform_basis=False` the percentages for each subvariable will instead be calculated independently (a so-called *floating base*).
 
 `muliple_response` variables are arrays and the `categories` given will be interpreted as instructions as the array's `subvariables`. The new `multiple_response` array will be given the following default set of categories:
 
 | id | name         | selected | missing |
 |----|--------------|----------|---------|
-| 1  | Selected     | True     | False   |
-| 2  | Not Selected | False    | False   |
-| 3  | No Data      | False    | True    |
+|  1 | Selected     | True     | False   |
+|  2 | Not Selected | False    | False   |
+| -1 | No Data      | False    | True    |
 
 In this case `categories` is a list of dictionaries with the required keys `id`, `name` and `case`.
 
@@ -921,7 +925,8 @@ new_var = ds.create_categorical(
     description='Which drinks do you prefer?',
     notes='',
     multiple=True,
-    missing_case='missing(q1)'
+    missing_case='missing(q1)',
+    uniform_basis=False,
     categories=[
         {'id': 1, 'name': 'Coke products', 'case': 'q1 in [1,2,3,4,5]'},
         {'id': 2, 'name': 'Pepsi products', 'case': 'q1 in [6,7,8,9,10]'},
