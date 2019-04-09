@@ -105,12 +105,12 @@ pr.move_here(items=[ds1, ds2], after='Dataset Y')
 ```
 Note that `items` must always be given as a list even if there is only one item.
 
-#### `ds.change_owner`
+#### `get_personal_project`
 
-To remove a dataset from its current project without having to place it into a new project use `ds.change_owner`. This dataset method takes a user's email address (typically your own). With this approach the dataset will be removed from its current project and anyone for whom the dataset has been shared directly will be able to find it in their Personal Project.
+To move a dataset into your Personal project, follow a similar approach to what is described above except use `get_personal_project` to initially get the project. With this approach the dataset will be removed from its current project and anyone for whom the dataset has been shared directly will be able to find it in their Personal Project:
 
 ```python
-ds.change_owner('me@email.com')
+pr = scrunch.get_personal_project()
 ```
 
 #### `members`
