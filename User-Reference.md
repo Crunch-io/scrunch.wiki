@@ -850,6 +850,48 @@ ds[alias][subalias].replace_values(value=None)
 
 Scrunch provides a number of ways to add derived variables to a dataset.
 
+#### `derive_weight`
+
+Add a derived weight to a dataset using `derive_weight`.
+
+Provide the required `targets` as per the below example, a list in the form `[{alias: targets}, ...]`. Each list of targets must sum exactly to `1`.
+
+```python
+ds.derive_weight(
+    targets=[
+        {'gender' : {
+            1: .45, 
+            2: .55}},
+        {'locality': {
+            1: .10, 
+            2: .15, 
+            3: .20, 
+            4: .25, 
+            5: .30}}
+    ],
+    alias='weight_natrep',
+    name='NatRep weight'
+)
+```
+
+This will add a new derived variable with the alias `weight_natrep` to the dataset. As a derived variable its result will change with changes in the dataset (i.e. more rows or changed data in dependent variables). If you need to edit this variable in any way that is disallowed for derived variables or need the result to remain unchanged despite any other changes to the dataset going forward, you must `integrate` it immediately afterwards.
+
+**NOTE:** Be very careful using `derive_weight` with exclusions active on the dataset!!
+
+If any exclusions are active `derive_weight` WILL populate weight factors for excluded cases. If those excluded cases are included again later the weighted results WILL BE WRONG. One way to overcome this complication is to use the following pattern:
+
+```python
+original_exclusion = ds.get_exclusion()                               # Save current exclusion for later
+ds.exclude()														  # Remove all exclusions on the ds
+weight_filter = 'wave == 1'											  # (optional) define weight filter
+weight_not_filter = 'not ({})'.format(weight_filter)				  # (optional) negation of weight filter
+weight_alias = 'weight_natrep'										  # define alias for weight
+ds.exclude(weight_not_filter )										  # (optional) apply negated weight filter
+ds.derive_weight(..., alias=weight_alias)							  # derive the weight
+ds[weight_alias].integrate()										  # integrate the weight variable
+ds[weight_alias].replace_values(value=None, filter=weight_not_filter) # re-apply the original exclusion
+```
+
 #### `create_categorical`
 
 This dataset method adds a new derived variable that can be either single (`categorical`) or multiple-response (`multiple_response`). When used to create a `multiple_response` this method acts as a convenient wrapper around the more explicit `derive_multiple_response`, which should be used if more control than this method allows for is required. 
