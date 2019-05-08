@@ -895,7 +895,7 @@ def safely_integrate_weight(ds, weight_filter=None, *args, **kwargs):
         5. Integrate the derived weight variable
         6. Replace values in negated weight filter rows for the weight
            variable in  with No Data
-        6. Re-apply the original exclusion recorded earlier
+        7. Re-apply the original exclusion recorded earlier
 
     Parameters
     ----------
