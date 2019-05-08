@@ -852,6 +852,8 @@ Scrunch provides a number of ways to add derived variables to a dataset.
 
 #### `derive_weight`
 
+**See NOTE below and `safely_integrate_weight` example, below**
+
 Add a derived weight to a dataset using `derive_weight`.
 
 Provide the required `targets` as per the below example, a list in the form `[{alias: targets}, ...]`. Each list of targets must sum exactly to `1`.
@@ -878,18 +880,50 @@ This will add a new derived variable with the alias `weight_natrep` to the datas
 
 **NOTE:** Be very careful using `derive_weight` with exclusions active on the dataset!!
 
-If any exclusions are active `derive_weight` WILL populate weight factors for excluded cases. If those excluded cases are included again later the weighted results WILL BE WRONG. One way to overcome this complication is to use the following pattern:
+If any exclusions are active `derive_weight` WILL populate weight factors for excluded cases. If those excluded cases are included again later the weighted results WILL BE WRONG. One way to overcome this complication is to use a function that will ensure your weights are consistently handled in the same way:
 
 ```python
-original_exclusion = ds.get_exclusion()                               # Save current exclusion for later
-ds.exclude()														  # Remove all exclusions on the ds
-weight_filter = 'wave == 1'											  # (optional) define weight filter
-weight_not_filter = 'not ({})'.format(weight_filter)				  # (optional) negation of weight filter
-weight_alias = 'weight_natrep'										  # define alias for weight
-ds.exclude(weight_not_filter )										  # (optional) apply negated weight filter
-ds.derive_weight(..., alias=weight_alias)							  # derive the weight
-ds[weight_alias].integrate()										  # integrate the weight variable
-ds[weight_alias].replace_values(value=None, filter=weight_not_filter) # re-apply the original exclusion
+def safely_integrate_weight(ds, weight_filter=None, *args, **kwargs):
+    """
+    Safely derive, then integrate a weight on ds by guarding any exclusions.
+
+    This function will:
+        1. Record the current exclusion on ds for later
+        2. Remove all exclusions on ds
+        3. (optional) Apply negated weight filter as exclusion on ds
+        4. Derive the weight using the given *args and **kwargs
+        5. Integrate the derived weight variable
+        6. Replace values in negated weight filter rows for the weight
+           variable in  with No Data
+        6. Re-apply the original exclusion recorded earlier
+
+    Parameters
+    ----------
+    ds : scrunch.datasets.Dataset
+        The targeted Scrunch dataset.
+    weight_filter : str, default=None
+        If given, a filter describing which rows in the dataset the weight
+        should be generated for. Other rows will end up with No Data in
+        the new weight variable.
+    *args : other arguments
+        These will be passed to ds.derive_weight().
+    **kwargs : other keyword arguments
+        These will be passed to ds.derive_weight().
+
+    Returns
+    -------
+    var : scrunch.Variable
+        The integrated weight variable.
+    """
+
+    original_exclusion = ds.get_exclusion()
+    ds.exclude()
+    not_weight_filter = 'not ({})'.format(weight_filter)
+    ds.exclude(not_weight_filter )
+    var = ds.derive_weight(*args, **kwargs)
+    var.integrate()
+    var.replace_values(value=None, filter=not_weight_filter)
+    ds.exclude(original_exclusion)
 ```
 
 #### `create_categorical`
