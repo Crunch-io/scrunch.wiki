@@ -852,7 +852,7 @@ Scrunch provides a number of ways to add derived variables to a dataset.
 
 #### `derive_weight`
 
-**See NOTE below and `safely_integrate_weight` example, below**
+**See NOTE and `safely_integrate_weight` example below before using this method**
 
 Add a derived weight to a dataset using `derive_weight`.
 
