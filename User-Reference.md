@@ -918,11 +918,13 @@ def safely_integrate_weight(ds, weight_filter=None, *args, **kwargs):
 
     original_exclusion = ds.get_exclusion()
     ds.exclude()
-    not_weight_filter = 'not ({})'.format(weight_filter)
-    ds.exclude(not_weight_filter )
+    if weight_filter is not None:
+        not_weight_filter = 'not ({})'.format(weight_filter)
+        ds.exclude(not_weight_filter)
     var = ds.derive_weight(*args, **kwargs)
     var.integrate()
-    var.replace_values(value=None, filter=not_weight_filter)
+    if weight_filter is not None:
+        var.replace_values(value=None, filter=not_weight_filter)
     ds.exclude(original_exclusion)
 ```
 
