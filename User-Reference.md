@@ -835,7 +835,7 @@ ds.reorder_subvariables(
 
 #### `reorder_subvariables`
 
-It's possible to reorder the subvariables in an array using `reorder_subvariables`. This can be used to reorder the subvariables in a `categorical_array` or a `multiple_response`:
+It's possible to reorder the subvariables in an array using `reorder_subvariables`. This can be used to reorder the subvariables in a `categorical_array` or a `multiple_response` and works just as well on a derived variable as it does a non-derived/material variable:
 
 ```python
 ds.reorder_subvariables(
