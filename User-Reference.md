@@ -809,6 +809,40 @@ ds.move_to_categorical_array(
 )
 ```
 
+#### `move_to_multiple_response`
+
+This method is the equivalent of `move_to_categorical_array` except that it uses an existing group of `categorical` variables to create a new non-derived/material `multiple_response`.
+
+```python
+ds.move_to_multiple_response(
+    alias="my_multi",
+    name="My multi",
+    description="This is my multi",
+    notes="",
+    subvariables=[cat1_alias, cat2_alias, cat3_alias]
+)
+```
+
+#### `move_as_subvariable`
+
+Add an existing `categorical` variable to an existing `categorical_array` or `multiple_response` using `move_as_subvariable`:
+```python
+ds.reorder_subvariables(
+    destination=alias_array
+    source=alias_categorical
+)
+```
+
+#### `reorder_subvariables`
+
+It's possible to reorder the subvariables in an array using `reorder_subvariables`. This can be used to reorder the subvariables in a `categorical_array` or a `multiple_response`:
+
+```python
+ds.reorder_subvariables(
+    subvariables=[subalias2, subalias1, subalias3]
+)
+```
+
 #### `unbind`
 
 It's possible to "unbind" all (and only all) of the subvariables in a _non-derived/material_ `categorical_array` using `unbind`.
