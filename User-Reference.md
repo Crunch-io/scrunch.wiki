@@ -828,7 +828,7 @@ ds.move_to_multiple_response(
 Add an existing `categorical` variable to an existing `categorical_array` or `multiple_response` using `move_as_subvariable`:
 ```python
 ds.move_as_subvariable(
-    destination=alias_array
+    destination=alias_array,
     source=alias_categorical
 )
 ```
