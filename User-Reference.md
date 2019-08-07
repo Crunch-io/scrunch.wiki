@@ -603,7 +603,7 @@ This will return for you details of any discovered conflicts that may cause prob
 Use the `append_dataset` method to append rows from one dataset onto another.
 
 ```python
-ds1.append(
+ds1.append_dataset(
     dataset, 
     filter="Wave in [3, 4, 5]", 
     variables=None,
