@@ -1071,6 +1071,39 @@ new_var = ds.create_categorical(
 )
 ```
 
+#### `create_fill_values`
+
+This method creates a new single categorical derived variable, filling its values from other categorical variables.
+
+It takes a `variables` argument that indicates the cases and variables to fill. Similar to the `create_categorical` responses object, this consists on a list of dictionaries with a `case` key containing a filter expression and a `variable` to indicate what column to use to fill.
+
+An additional `else` case is allowed, in order to fill up all other rows that don't satisfy any of the indicated cases. It is possible to fill else-rows with either a variable or a default category.
+
+The following example creates a new variable "Pop drinking frequency" basing of the conditions of the `pop_pref` variable. For all cases where it equals 1 (prefers Coke), use the `coke_freq` responses, similarly for Pepsi. And everything else, default to the `other_pop_freq`.
+
+```python
+
+        dataset.create_fill_values([
+            {"case": "pop_pref == 1", "variable": "coke_freq"},
+            {"case": "pop_pref == 2", "variable": "pepsi_freq"},
+            {"case": "else", "variable": "other_pop_freq"}
+        ], alias="pop_freq", name="Pop drinking frequency")
+
+```
+
+Optionally, it is possible to declare a missing category, on this case, with code 99 that will map to "Not pop drinker".
+
+```python
+
+        dataset.create_fill_values([
+            {"case": "pop_pref == 1", "variable": "coke_freq"},
+            {"case": "pop_pref == 2", "variable": "pepsi_freq"},
+            {"case": "else", "name": "Not pop drinker", "id": 99, "missing": True}
+        ], alias="pop_freq", name="Pop drinking frequency")
+
+```
+
+
 #### `derive_multiple_response`
 
 This method creates a new derived `multiple_response` to the dataset with full control over the `selected`/`not selected`/`missing` categories for each subvariable. 
