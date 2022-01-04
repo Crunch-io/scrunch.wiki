@@ -12,7 +12,7 @@ Use the `connect` method to authenticate with the Crunch server.
 
 ```python
 from scrunch import connect, get_dataset
-connection = connect(api_key="DFIJFIJWIEJIJFKSJLKKDJKFJSLLSLSL", site_url="https://your-domain.crunch.io/api/")
+connection = connect(api_key="<your api key>", site_url="https://your-domain.crunch.io/api/")
 ```
 
 Or, if you don't have an API Key:
