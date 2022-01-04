@@ -12,7 +12,12 @@ Use the `connect` method to authenticate with the Crunch server.
 
 ```python
 from scrunch import connect, get_dataset
-connection = connect(user="me@mycompany.com", pw="yourpassword")
+connection = connect(api_key="DFIJFIJWIEJIJFKSJLKKDJKFJSLLSLSL", site_url="https://your-domain.crunch.io/api/")
+```
+
+Or, if you don't have an API Key:
+```python
+connection = connect(user="me@mycompany.com", pw="yourpassword", site_url="https://your-domain.crunch.io/api/")
 ```
 
 The library will automatically detect the provided credentials and will create a persistent session from this point on.
