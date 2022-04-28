@@ -2,9 +2,9 @@
 
 ## Functions
 
-##### `scrunch.connect`(user, pw, site_url="https://app.crunch.io/api/")
+##### `scrunch.connect`(api_key=None, site_url="https://app.crunch.io/api/")
 
-Log in to Crunch with a user/pw; return the top-level Site payload. Using 
+Log in to Crunch with an API key; return the top-level Site payload. Using 
 this stores a reference to the session created in pycrunch.session for future use. 
 
 ##### `scrunch.get_dataset`(dataset, site=None, editor=False)
@@ -14,12 +14,21 @@ Imported from `scrunch.datasets.get_dataset` for ease of access. `dataset` can b
 If the `site` parameter isn't provided the library will try to use automatically the following authentication methods:
 
 - An existing session, if the user has done a previous `scrunch.connect` in the current execution environment.
-- `CRUNCH_USERNAME` and `CRUNCH_PASSWORD` environment variables:
+- `CRUNCH_API_KEY` environment variable:
+
+>     export CRUNCH_API_KEY=apikeysecret;
+
+- `CRUNCH_USERNAME` and `CRUNCH_PASSWORD` environment variables (soon to be deprecated):
 
 >     export CRUNCH_USERNAME=me@mycompany.com;
 >     export CRUNCH_PASSWORD=yourpassword;
 
-- A `crunch.ini` file with `CRUNCH_USERNAME` and `CRUNCH_PASSWORD` keywords wrapped in a section named DEFAULT:
+- A `crunch.ini` file with `CRUNCH_API_KEY` keyword wrapped in a section named DEFAULT:
+
+>     [DEFAULT]
+>     CRUNCH_API_KEY=apikeysecret
+
+- A `crunch.ini` file with `CRUNCH_USERNAME` and `CRUNCH_PASSWORD` keywords wrapped in a section named DEFAULT (Soon to be deprecated):
 
 >     [DEFAULT]
 >     CRUNCH_USERNAME=me@mycompany.com
