@@ -22,6 +22,16 @@ connection = connect(user="me@mycompany.com", pw="yourpassword", site_url="https
 
 The library will automatically detect the provided credentials and will create a persistent session from this point on.
 
+
+### Default connection
+
+If an explicit call to `connect()` hasn't been made, the first call to `get_dataset()` or `get_project()` will establish a default connection to the default Crunch host.
+
+The default connection will first look at environment variable `CRUNCH_API_KEY` or a `crunch.ini` file in the local path with the following format:
+
+> [DEFAULT]
+> CRUNCH_API_KEY=apikeysecret
+
 ## Get a dataset
 
 When we get a dataset the existing connection is used (see above).
