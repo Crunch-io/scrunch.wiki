@@ -2,10 +2,12 @@
 
 ## Functions
 
-##### `scrunch.connect`(api_key=None, site_url="https://app.crunch.io/api/")
+##### `scrunch.connect`(api_key=None, site_url="https://<yourorganization>.crunch.io/api/")
 
 Log in to Crunch with an API key; return the top-level Site payload. Using 
 this stores a reference to the session created in pycrunch.session for future use. 
+
+Log in to Crunch with an API key; return the top-level Site payload. Your API key will only work with your organization's subdomain.
 
 ##### `scrunch.get_dataset`(dataset, site=None, editor=False)
 
