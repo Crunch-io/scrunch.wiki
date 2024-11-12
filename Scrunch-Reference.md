@@ -242,7 +242,7 @@ If the `expr` parameter is None, an empty expression object is sent
 as part of the PATCH request, which effectively removes the exclusion
 filter (if any).
 
-###### `scrunch.datasets.fork`(self, description=None, name=None, is_published=False, preserve_owner=False, **kwargs)
+###### `scrunch.datasets.fork`(self, description=None, name=None, is_published=False, preserve_owner=True, **kwargs)
 
 Create a fork of ds and add virgin savepoint.
 
@@ -256,10 +256,11 @@ Create a fork of ds and add virgin savepoint.
 - :param is_published: bool, default=False
     If True, the fork will be visible to viewers of ds. If False it
     will only be viewable to editors of ds.
-- :param preserve_owner: bool, default=False
+- :param preserve_owner: bool, default=True
     If True, the owner of the fork will be the same as the parent
     dataset. If the owner of the parent dataset is a Crunch project,
     then it will be preserved regardless of this parameter.
+- :param kwargs: Additional keyword arguments accepted by `forks` [API endpoint](https://crunch.io/api/reference/#post-/datasets/-dataset_id-/forks/). You must provide a `project` keyword argument if `preserve_owner` is False.
 
 - :returns _fork: scrunch.datasets.Dataset
     The forked dataset.
