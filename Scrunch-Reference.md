@@ -260,7 +260,7 @@ Create a fork of ds and add virgin savepoint.
     If True, the owner of the fork will be the same as the parent
     dataset. If the owner of the parent dataset is a Crunch project,
     then it will be preserved regardless of this parameter.
-- :param kwargs: Additional keyword arguments accepted by `forks` [API endpoint](https://crunch.io/api/reference/#post-/datasets/-dataset_id-/forks/). You must provide a `project` keyword argument if `preserve_owner` is False.
+- :param kwargs: Additional keyword arguments accepted by `forks` [API endpoint](https://crunch.io/api/reference/#post-/datasets/-dataset_id-/forks/). You must provide `project` if `preserve_owner` is False.
 
 - :returns _fork: scrunch.datasets.Dataset
     The forked dataset.
